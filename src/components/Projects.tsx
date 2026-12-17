@@ -18,6 +18,7 @@ export interface Project {
   image: string;
   imageFit?: 'cover' | 'contain';
   url?: string;
+  playStoreUrl?: string;
   metrics: string;
   techStack: string[];
 }
@@ -76,6 +77,7 @@ const PROJECTS_DATA: Project[] = [
   {
     "id": "ecoshare",
     "url": "https://myecoshare.com",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ecoshare",
     "title": "Ecoshare",
     "category": "School Transport & Ride Sharing",
     "platform": "Android · iOS",
@@ -116,6 +118,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     "id": "itchek",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.itchek",
     "title": "ITCHEK",
     "category": "Professional Services Marketplace",
     "platform": "Android · iOS",
@@ -165,14 +168,14 @@ export const Projects: React.FC = () => {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
         <div>
-          <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-3">
+          <div className="text-xs uppercase tracking-[0.25em] text-white/60 font-mono mb-3">
             01 · Mobile Engineering & Applications
           </div>
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl text-balance">
             Selected work.
           </h2>
         </div>
-        <p className="text-sm text-white/50 max-w-sm">
+        <p className="text-sm text-white/60 max-w-sm">
           Six production apps built at Stayorb and ITGATE · 2022 – Present
         </p>
       </div>

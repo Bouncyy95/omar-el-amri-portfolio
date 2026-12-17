@@ -22,7 +22,7 @@ const ACADEMIC_DATA: EducationItem[] = [
     id: 'software-engineer-epi',
     degree: 'Engineering Degree in Software Engineering',
     institution: 'EPI – International Polytechnic School',
-    institutionUrl: 'https://www.epi.ens.tn/',
+    institutionUrl: 'https://www.episup.com/',
     location: 'Sousse, Tunisia',
     period: '2018 – 2021',
     field: 'Software Engineering & Distributed Systems',
@@ -69,7 +69,7 @@ export const Education: React.FC = () => {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
         <div>
-          <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-3">
+          <div className="text-xs uppercase tracking-[0.25em] text-white/60 font-mono mb-3">
             03 · Education & Qualifications
           </div>
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl text-balance">
@@ -82,7 +82,7 @@ export const Education: React.FC = () => {
       <div className="space-y-16">
         {/* Academic Degrees Timeline */}
         <div>
-          <div className="text-xs uppercase tracking-widest text-white/40 font-mono mb-6 flex items-center gap-2">
+          <div className="text-xs uppercase tracking-widest text-white/60 font-mono mb-6 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span>Higher Education</span>
           </div>
@@ -119,16 +119,16 @@ export const Education: React.FC = () => {
                               href={item.institutionUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="hover:text-emerald-300 transition-colors inline-flex items-center gap-1"
+                              className="hover:text-emerald-300 transition-colors inline-flex items-center gap-1 min-h-11 md:min-h-0"
                             >
-                              {item.institution} ↗
+                              {`${item.institution}\u00a0↗`}
                             </a>
                           ) : (
                             item.institution
                           )}
                         </span>
                         <span aria-hidden="true" className="text-white/30">·</span>
-                        <span className="text-white/40">{item.location}</span>
+                        <span className="text-white/60">{item.location}</span>
                       </div>
 
                       <span className="text-xs font-mono text-white/60 shrink-0">
@@ -140,7 +140,7 @@ export const Education: React.FC = () => {
                     <h3 className="text-xl sm:text-2xl font-medium text-white mb-1 group-hover:text-white transition-colors">
                       {item.degree}
                     </h3>
-                    <div className="text-xs font-mono text-white/50 mb-4">
+                    <div className="text-xs font-mono text-white/60 mb-4">
                       {item.field}
                     </div>
 
@@ -151,7 +151,7 @@ export const Education: React.FC = () => {
 
                     {/* Skills Acquired & Curriculum Highlights */}
                     <div className="pt-4 border-t border-white/10">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-white/40 mb-2">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-white/60 mb-2">
                         Core Academic Disciplines & Competencies
                       </div>
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-white/60 font-mono">
@@ -174,7 +174,7 @@ export const Education: React.FC = () => {
 
         {/* Languages */}
         <div>
-          <div className="text-xs uppercase tracking-widest text-white/40 font-mono mb-6 flex items-center gap-2">
+          <div className="text-xs uppercase tracking-widest text-white/60 font-mono mb-6 flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
             <span>Languages</span>
           </div>

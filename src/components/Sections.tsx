@@ -1,23 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import resumeUrl from '../assets/EL_AMRI_OMAR_Resume.pdf';
 import { Projects } from './Projects';
 import { Skills } from './Skills';
 import { Education } from './Education';
+import { DEVELOPER_PROFILE } from '../data/portfolioData';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
 
 export const Sections: React.FC = () => {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { copy, statusOf } = useCopyFeedback();
 
-  const handleCopy = (key: string, text: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => {
-      setCopiedKey(null);
-    }, 2000);
+  const copyLabel = (key: string) => {
+    const status = statusOf(key);
+    if (status === 'copied') return 'Copied!';
+    return status === 'failed' ? "Couldn't copy" : 'Copy';
   };
 
   return (
-    <div className="relative z-10 bg-[#0b0d14]/85 backdrop-blur-2xl border-t border-white/10 text-white">
+    <div className="relative z-10 bg-[#0b0d14]/85 border-t border-white/10 text-white">
       {/* 01 · MOBILE PROJECTS COMPONENT */}
       <Projects />
 
@@ -31,7 +30,7 @@ export const Sections: React.FC = () => {
       <section id="contact" className="py-24 sm:py-32 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto border-b border-white/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div>
-            <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-3">
+            <div className="text-xs uppercase tracking-[0.25em] text-white/60 font-mono mb-3">
               04 · Contact
             </div>
             <h2 className="text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl text-balance">
@@ -39,17 +38,17 @@ export const Sections: React.FC = () => {
             </h2>
           </div>
           <div className="flex flex-col gap-3 max-w-sm">
-            <p className="text-sm text-white/50">
+            <p className="text-sm text-white/60">
               Available for mobile engineering opportunities, architectural consultations, and technical collaborations.
             </p>
-            <div className="text-xs font-mono text-white/40 uppercase tracking-wider flex items-center gap-2">
+            <div className="text-xs font-mono text-white/60 uppercase tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
               <span>Gummersbach, Germany · CET (UTC+1) · Remote-ready</span>
             </div>
             <a
               href={resumeUrl}
               download="EL_AMRI_OMAR_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 self-start bg-white text-black rounded-full text-sm font-medium px-5 py-2 hover:bg-black hover:text-white border border-transparent hover:border-white/40 transition-colors"
+              className="inline-flex items-center justify-center gap-2 self-start bg-white text-black rounded-full text-sm font-medium min-h-11 px-5 hover:bg-black hover:text-white border border-transparent hover:border-white/40 transition-colors"
             >
               Download Resume
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -73,9 +72,9 @@ export const Sections: React.FC = () => {
                     <path d="M9 18c-4.51 2-5-2-7-2" />
                   </svg>
                 </div>
-                <span className="text-xs font-mono uppercase text-white/40">Code</span>
+                <span className="text-xs font-mono uppercase text-white/60">Code</span>
               </div>
-              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">GitHub</div>
+              <div className="text-xs text-white/60 font-mono uppercase tracking-wider mb-1">GitHub</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
                 <a href="https://github.com/OmaarElAmri" target="_blank" rel="noopener noreferrer" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
                   github.com/OmaarElAmri
@@ -91,7 +90,7 @@ export const Sections: React.FC = () => {
                 href="https://github.com/OmaarElAmri"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
+                className="inline-flex items-center min-h-11 md:min-h-8 text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 View Repositories ↗
               </a>
@@ -111,7 +110,7 @@ export const Sections: React.FC = () => {
                 </div>
                 <span className="text-xs font-mono uppercase text-blue-400">Professional</span>
               </div>
-              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">LinkedIn</div>
+              <div className="text-xs text-white/60 font-mono uppercase tracking-wider mb-1">LinkedIn</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
                 <a href="https://linkedin.com/in/omar-el-amri" target="_blank" rel="noopener noreferrer" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
                   in/omar-el-amri
@@ -127,7 +126,7 @@ export const Sections: React.FC = () => {
                 href="https://linkedin.com/in/omar-el-amri"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
+                className="inline-flex items-center min-h-11 md:min-h-8 text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 View Profile ↗
               </a>
@@ -144,9 +143,9 @@ export const Sections: React.FC = () => {
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
                 </div>
-                <span className="text-xs font-mono uppercase text-white/40">Direct</span>
+                <span className="text-xs font-mono uppercase text-white/60">Direct</span>
               </div>
-              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">Email</div>
+              <div className="text-xs text-white/60 font-mono uppercase tracking-wider mb-1">Email</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
                 <a href="mailto:omar_el_amri@icloud.com" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
                   omar_el_amri@icloud.com
@@ -160,17 +159,17 @@ export const Sections: React.FC = () => {
             <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
               <a
                 href="mailto:omar_el_amri@icloud.com"
-                className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
+                className="inline-flex items-center min-h-11 md:min-h-8 text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 Send Email ↗
               </a>
               <button
                 type="button"
-                onClick={(e) => handleCopy('email', 'omar_el_amri@icloud.com', e)}
+                onClick={() => copy('email', 'omar_el_amri@icloud.com')}
                 aria-label="Copy email address"
-                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
+                className="min-h-11 md:min-h-8 px-4 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
-                {copiedKey === 'email' ? 'Copied!' : 'Copy'}
+                {copyLabel('email')}
               </button>
             </div>
           </div>
@@ -186,7 +185,7 @@ export const Sections: React.FC = () => {
                 </div>
                 <span className="text-xs font-mono uppercase text-emerald-400/80">Chat</span>
               </div>
-              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">WhatsApp</div>
+              <div className="text-xs text-white/60 font-mono uppercase tracking-wider mb-1">WhatsApp</div>
               <h3 className="text-lg font-medium text-white mb-2">
                 <a
                   href="https://wa.me/21652070023"
@@ -207,17 +206,17 @@ export const Sections: React.FC = () => {
                 href="https://wa.me/21652070023"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
+                className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
               >
                 Chat on WhatsApp ↗
               </a>
               <button
                 type="button"
-                onClick={(e) => handleCopy('whatsapp', '+216 52 070 023', e)}
+                onClick={() => copy('whatsapp', '+216 52 070 023')}
                 aria-label="Copy WhatsApp number"
-                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
+                className="min-h-11 md:min-h-8 px-4 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
-                {copiedKey === 'whatsapp' ? 'Copied!' : 'Copy'}
+                {copyLabel('whatsapp')}
               </button>
             </div>
           </div>
@@ -232,19 +231,20 @@ export const Sections: React.FC = () => {
               Omar El Amri
             </span>
             <span className="text-white leading-none">·</span>
-            <span className="text-white/40 font-mono">Software Engineer</span>
+            <span className="text-white/60 font-mono">{DEVELOPER_PROFILE.title}</span>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-6 text-white/60">
-            <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="hover:text-white transition-colors">Download Resume</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <a href="#skills" className="hover:text-white transition-colors">Skills</a>
-            <a href="#education" className="hover:text-white transition-colors">Education</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          <div className="flex flex-wrap justify-center items-center gap-x-6 text-white/70">
+            <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Download Resume</a>
+            <a href="#projects" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Projects</a>
+            <a href="#skills" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Skills</a>
+            <a href="#education" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Education</a>
+            <a href="#contact" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Contact</a>
           </div>
 
-          <div className="text-white/40 font-mono">
-            omar_el_amri@icloud.com · WhatsApp +216 52 070 023
+          <div className="text-white/60 font-mono flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <span className="whitespace-nowrap">omar_el_amri@icloud.com</span>
+            <span className="whitespace-nowrap">WhatsApp +216 52 070 023</span>
           </div>
         </div>
       </footer>

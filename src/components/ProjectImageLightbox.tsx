@@ -1,23 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { createPortal } from 'react-dom';
+import { useModalDialog } from '../hooks/useModalDialog';
 import type { Project } from './Projects';
 
 export function ProjectImageLightbox({ project, onClose }: {
   project: Project;
   onClose: () => void;
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
-    dialog?.showModal();
-    document.body.style.overflow = 'hidden';
-    return () => {
-      dialog?.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, []);
+  const dialogRef = useModalDialog();
 
   return createPortal(
     <dialog
@@ -34,7 +24,7 @@ export function ProjectImageLightbox({ project, onClose }: {
         autoFocus
         onClick={() => dialogRef.current?.close()}
         aria-label="Close expanded photo"
-        className="absolute right-4 top-4 rounded-full border border-white/30 bg-black/70 px-4 py-2 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+        className="absolute right-4 top-4 rounded-full border border-white/30 bg-black/70 min-h-11 px-4 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
       >
         Close ✕
       </button>

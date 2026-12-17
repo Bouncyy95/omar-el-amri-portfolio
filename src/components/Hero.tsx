@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { DEVELOPER_PROFILE } from '../data/portfolioData';
+import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { ExploreIndicator } from './ExploreIndicator';
 
 export const Hero: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copy, statusOf } = useCopyFeedback();
+  const copyStatus = statusOf('email');
 
   useEffect(() => {
     // Skip the entrance animation for users who prefer reduced motion
@@ -21,23 +24,10 @@ export const Hero: React.FC = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleCopyEmail = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(DEVELOPER_PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
     <section
       id="about"
-      className="relative z-[1] w-full h-screen min-h-screen flex flex-col justify-end pb-16 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+      className="relative z-[1] w-full min-h-svh flex flex-col justify-end pt-24 pb-28 md:justify-center md:pt-28 px-5 sm:px-8 md:px-10"
     >
       <div
         className={`max-w-3xl relative z-10 w-full transition-all duration-1000 ${
@@ -48,8 +38,8 @@ export const Hero: React.FC = () => {
         }}
       >
         {/* Eyebrow */}
-        <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-4 sm:mb-5">
-          Mobile Developer · Gummersbach, Germany
+        <div className="text-xs uppercase tracking-[0.25em] text-white/60 font-mono mb-4 sm:mb-5">
+          {DEVELOPER_PROFILE.location}
         </div>
 
         {/* Name */}
@@ -74,18 +64,18 @@ export const Hero: React.FC = () => {
 
         {/* Bio */}
         <p
-          className="text-white/65 mb-7 sm:mb-8 max-w-xl"
+          className="text-white/70 mb-7 sm:mb-8 max-w-xl"
           style={{ fontSize: 'clamp(15px, 2.2vw, 17px)', lineHeight: 1.55, fontWeight: 400 }}
         >
           {DEVELOPER_PROFILE.bio}
         </p>
 
         {/* Action pill buttons */}
-        <div className="flex flex-wrap gap-y-1">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => scrollToSection('projects')}
-            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 min-h-11 md:min-h-9 whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
           >
             Projects
           </button>
@@ -93,7 +83,7 @@ export const Hero: React.FC = () => {
           <button
             type="button"
             onClick={() => scrollToSection('skills')}
-            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 min-h-11 md:min-h-9 whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
           >
             Skills
           </button>
@@ -101,7 +91,7 @@ export const Hero: React.FC = () => {
           <button
             type="button"
             onClick={() => scrollToSection('education')}
-            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
+            className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 min-h-11 md:min-h-9 whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer"
           >
             Education
           </button>
@@ -109,19 +99,26 @@ export const Hero: React.FC = () => {
           {/* Outline pill button: copy email */}
           <button
             type="button"
-            onClick={handleCopyEmail}
+            onClick={() => copy('email', DEVELOPER_PROFILE.email)}
             title="Click to copy email address"
-            className="text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-3 hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer group"
+            className="text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 min-h-11 md:min-h-9 whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-3 hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer group"
           >
+            {/* Only the short label changes, so the pill never outgrows a small screen */}
             <span>
-              Email me:{' '}
+              <span
+                role="status"
+                className={
+                  copyStatus === 'copied'
+                    ? 'text-emerald-400 group-hover:text-emerald-700'
+                    : copyStatus === 'failed'
+                      ? 'text-amber-300 group-hover:text-amber-700'
+                      : ''
+                }
+              >
+                {copyStatus === 'copied' ? 'Copied!' : copyStatus === 'failed' ? "Can't copy:" : 'Email me:'}
+              </span>{' '}
               <span className="underline underline-offset-1">{DEVELOPER_PROFILE.email}</span>
             </span>
-            {copied ? (
-              <span className="inline-flex items-center text-xs font-medium text-emerald-400 group-hover:text-emerald-700">
-                Copied!
-              </span>
-            ) : (
               <svg
                 width="12"
                 height="12"
@@ -137,10 +134,11 @@ export const Hero: React.FC = () => {
                   strokeWidth="1.2"
                 />
               </svg>
-            )}
           </button>
         </div>
       </div>
+
+      <ExploreIndicator />
     </section>
   );
 };

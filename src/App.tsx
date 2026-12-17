@@ -1,7 +1,6 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ExploreIndicator } from './components/ExploreIndicator';
 import { Sections } from './components/Sections';
 
 export default function App() {
@@ -32,9 +31,6 @@ export default function App() {
       <main>
         <Hero />
       </main>
-
-      {/* Scroll to Explore indicator at bottom center */}
-      <ExploreIndicator />
 
       {/* DETAILED CONTENT SECTIONS (Projects, Skills, Education, Contact) */}
       <Sections />

@@ -7,7 +7,6 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage }) => {
-  const Card = project.url ? 'a' : 'div';
   const containerRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState<boolean>(false);
@@ -39,12 +38,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
   };
 
   return (
-    <Card
-      href={project.url}
-      target={project.url ? '_blank' : undefined}
-      rel={project.url ? 'noopener noreferrer' : undefined}
-      className={`group relative rounded-2xl card-pop duration-500 overflow-hidden flex flex-col justify-between ${project.url ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4' : ''}`}
-    >
+    <div className="group relative rounded-2xl card-pop duration-500 overflow-hidden flex flex-col justify-between">
       {/* Visual Preview Slot with Parallax Canvas */}
       <div
         ref={containerRef}
@@ -93,23 +87,30 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
             Visit {project.title} ↗
           </span>
         </div>}
-        {!project.url && (
+        {/* Click target over the whole photo. Duplicates the title link / expand button, so it's mouse and touch only. */}
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="absolute inset-0 z-20"
+          />
+        ) : (
           <button
             type="button"
             onClick={() => onExpandImage(project)}
-            aria-label={`Expand ${project.title} photo`}
-            className="absolute inset-0 z-20 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white focus-visible:-outline-offset-4"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="absolute inset-0 z-20 cursor-zoom-in"
           />
         )}
         <button
           type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            onExpandImage(project);
-          }}
+          onClick={() => onExpandImage(project)}
           aria-label={`Expand ${project.title} photo`}
-          className="absolute bottom-4 right-4 z-30 rounded-full bg-black/70 backdrop-blur-md border border-white/20 px-3 py-1.5 text-xs text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-zoom-in"
+          className="absolute bottom-4 right-4 z-30 rounded-full bg-black/70 backdrop-blur-md border border-white/20 min-h-11 md:min-h-8 px-4 md:px-3 text-xs text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white"
         >
           Expand photo ↗
         </button>
@@ -118,39 +119,50 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
       {/* Card Content & Metadata */}
       <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
         <div>
-          <div className="flex items-center gap-2 text-xs text-white/50 mb-2">
-            <span>{project.category}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono text-white/40">{project.platform}</span>
+          <div className="text-xs text-white/60 leading-relaxed mb-2">
+            {project.category} · <span className="font-mono">{project.platform}</span>
           </div>
 
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-3">
             <h3 className="text-2xl font-medium text-white group-hover:text-white transition-colors">
-              {project.title}
+              {project.url ? (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-white focus-visible:after:-outline-offset-4"
+                >
+                  {project.title} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                project.title
+              )}
             </h3>
-            <span className="text-xs font-mono text-white/50 shrink-0">{project.metrics}</span>
+            <span className="text-xs font-mono text-white/60 shrink-0">{project.metrics}</span>
           </div>
 
           <p className="text-white/60 text-sm leading-relaxed mb-6 font-light">
             {project.description}
           </p>
+
+          {project.playStoreUrl && (
+            <a
+              href={project.playStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} on Google Play`}
+              className="relative z-10 inline-flex items-center min-h-11 md:min-h-8 -mt-3 mb-3 text-sm text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
+            >
+              Google Play ↗
+            </a>
+          )}
         </div>
 
-        {/* Tech Stack Tags (Clean Unboxed) */}
-        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-white/40 text-[11px] font-mono">
-            {project.techStack.map((tech, idx) => (
-              <React.Fragment key={tech}>
-                <span>{tech}</span>
-                {idx < project.techStack.length - 1 && <span aria-hidden="true">·</span>}
-              </React.Fragment>
-            ))}
-          </div>
-          {project.url && <span className="text-white/80 group-hover:translate-x-1 transition-transform inline-block" aria-hidden="true">
-            ↗
-          </span>}
+        {/* Tech stack */}
+        <div className="pt-4 border-t border-white/10 text-white/60 text-[11px] leading-relaxed font-mono">
+          {project.techStack.join(' · ')}
         </div>
       </div>
-    </Card>
+    </div>
   );
 };
