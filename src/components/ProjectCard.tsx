@@ -99,12 +99,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
             onClick={() => onExpandImage(project)}
             aria-label={`Expand ${project.title} photo`}
             className="absolute inset-0 z-20 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white focus-visible:-outline-offset-4"
-          >
-            <span className="absolute bottom-4 right-4 rounded-full bg-black/70 border border-white/20 px-3 py-1.5 text-xs text-white">
-              Expand photo ↗
-            </span>
-          </button>
+          />
         )}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onExpandImage(project);
+          }}
+          aria-label={`Expand ${project.title} photo`}
+          className="absolute bottom-4 right-4 z-30 rounded-full bg-black/70 backdrop-blur-md border border-white/20 px-3 py-1.5 text-xs text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-zoom-in"
+        >
+          Expand photo ↗
+        </button>
       </div>
 
       {/* Card Content & Metadata */}

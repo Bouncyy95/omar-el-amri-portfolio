@@ -6,7 +6,7 @@ import itchekImage from '../assets/images/itchek.webp';
 import physiologicalSignalsImage from '../assets/images/physiological-signals.webp';
 import wegestuImage from '../assets/images/wegestu.webp';
 import healthcareImage from '../assets/images/healthcare-app.webp';
-import stayorbImage from '../assets/images/stayorb-placeholder.svg';
+import stayorbImage from '../assets/images/stayorb.webp';
 
 export interface Project {
   id: string;
@@ -32,6 +32,7 @@ const PROJECTS_DATA: Project[] = [
     "year": "Jun 2026 – Present",
     "description": "AI-powered guest operations app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI.",
     "image": stayorbImage,
+    "imageFit": "contain",
     "metrics": "100+ screens · 375 test files",
     "techStack": [
       "Expo",
@@ -55,7 +56,7 @@ const PROJECTS_DATA: Project[] = [
     "title": "Physiological Signals App",
     "category": "Health & Image Processing",
     "platform": "Android · Kotlin",
-    "year": "Aug 2024 – Aug 2025",
+    "year": "Aug 2024 – Sep 2025",
     "description": "Real-time rPPG mobile app estimating heart rate, SpO₂, and blood pressure from facial video. Implemented signal processing with CameraX, including FFT, filtering, and interpolation, with on-device processing and server-side aggregation. Added Bluetooth communication with Raspberry Pi devices for Wi-Fi setup, app updates, and receiving camera images.",
     "image": physiologicalSignalsImage,
     "imageFit": "contain",
