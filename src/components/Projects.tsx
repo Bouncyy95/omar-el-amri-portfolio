@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
 import { ProjectImageLightbox } from './ProjectImageLightbox';
 import ecoshareImage from '../assets/images/ecoshare.jpg';
-import itchekImage from '../assets/images/itchek.jpg';
-import physiologicalSignalsImage from '../assets/images/physiological-signals.png';
-import wegestuImage from '../assets/images/wegestu.png';
-import healthcareImage from '../assets/images/healthcare-app.png';
+import itchekImage from '../assets/images/itchek.webp';
+import physiologicalSignalsImage from '../assets/images/physiological-signals.webp';
+import wegestuImage from '../assets/images/wegestu.webp';
+import healthcareImage from '../assets/images/healthcare-app.webp';
 
 export interface Project {
   id: string;
@@ -140,11 +140,12 @@ export const Projects: React.FC = () => {
             01 · Mobile Engineering & Applications
           </div>
           <h2 className="text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl text-balance">
-            Five mobile projects developed at ITGATE.
+            Selected work.
           </h2>
         </div>
-
-
+        <p className="text-sm text-white/50 max-w-sm">
+          Five production apps built at ITGATE · 2022 – 2025
+        </p>
       </div>
 
       {/* Projects Grid */}

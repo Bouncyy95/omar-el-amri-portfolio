@@ -1,29 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { useTypewriter } from '../hooks/useTypewriter';
 import { DEVELOPER_PROFILE } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [pillsVisible, setPillsVisible] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const typewriterText = DEVELOPER_PROFILE.bio;
-  const { displayed, done } = useTypewriter(typewriterText, 24, 600);
-
   useEffect(() => {
-    // Trigger hero container fade-in and subtle Y-axis glide on initial load
+    // Skip the entrance animation for users who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsLoaded(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => {
       setIsLoaded(true);
     });
-
-    const timer = setTimeout(() => {
-      setPillsVisible(true);
-    }, 400);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-    };
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -33,7 +24,7 @@ export const Hero: React.FC = () => {
   const handleCopyEmail = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      await navigator.clipboard.writeText('omar_el_amri@icloud.com');
+      await navigator.clipboard.writeText(DEVELOPER_PROFILE.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -44,62 +35,53 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="about" className="relative z-[1] w-full h-screen min-h-screen flex flex-col justify-end pb-12 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
+    <section
+      id="about"
+      className="relative z-[1] w-full h-screen min-h-screen flex flex-col justify-end pb-16 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+    >
       <div
-        className={`max-w-xl relative z-10 w-full transition-all duration-1000 ${
+        className={`max-w-3xl relative z-10 w-full transition-all duration-1000 ${
           isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
         }`}
         style={{
-          transitionDuration: '1000ms',
           transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        {/* 1. Blurred intro label */}
-        <div
-          className="pointer-events-none select-none mb-5 sm:mb-6"
-          style={{
-            fontSize: 'clamp(18px, 4vw, 26px)',
-            lineHeight: 1.3,
-            fontWeight: 400,
-            color: '#fff',
-            filter: 'blur(4px)',
-          }}
-        >
-          Hey there, meet {DEVELOPER_PROFILE.name},
-          <br />
-          {DEVELOPER_PROFILE.title}
+        {/* Eyebrow */}
+        <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-4 sm:mb-5">
+          Mobile Developer · Sousse, Tunisia
         </div>
 
-        {/* 2. Typewriter text */}
-        <p
-          className="text-white mb-5 sm:mb-6"
+        {/* Name */}
+        <h1
+          className="font-heading text-white font-medium tracking-tight mb-3 sm:mb-4"
           style={{
-            fontSize: 'clamp(17px, 3.5vw, 24px)',
-            lineHeight: 1.4,
-            fontWeight: 400,
-            minHeight: '76px',
+            fontSize: 'clamp(2.5rem, 8vw, 5.5rem)',
+            lineHeight: 1.04,
+            letterSpacing: '-0.02em',
           }}
         >
-          {displayed}
-          {!done && (
-            <span
-              className="inline-block w-[2px] h-[1.1em] bg-white align-middle ml-[2px] cursor-blink"
-              aria-hidden="true"
-            />
-          )}
+          {DEVELOPER_PROFILE.name}
+        </h1>
+
+        {/* Title */}
+        <p
+          className="text-white/80 mb-5 sm:mb-6"
+          style={{ fontSize: 'clamp(18px, 3vw, 24px)', lineHeight: 1.3, fontWeight: 400 }}
+        >
+          {DEVELOPER_PROFILE.title}
         </p>
 
-        {/* 3. Action pill buttons */}
-        <div
-          className={`flex flex-wrap gap-y-1 transition-all duration-400 ease-out ${
-            pillsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
-          }`}
-          style={{
-            transition: 'opacity 0.4s ease, transform 0.4s ease',
-          }}
+        {/* Bio */}
+        <p
+          className="text-white/65 mb-7 sm:mb-8 max-w-xl"
+          style={{ fontSize: 'clamp(15px, 2.2vw, 17px)', lineHeight: 1.55, fontWeight: 400 }}
         >
+          {DEVELOPER_PROFILE.bio}
+        </p>
 
-          {/* White pill 2 */}
+        {/* Action pill buttons */}
+        <div className="flex flex-wrap gap-y-1">
           <button
             type="button"
             onClick={() => scrollToSection('projects')}
@@ -108,7 +90,6 @@ export const Hero: React.FC = () => {
             Projects
           </button>
 
-          {/* White pill 3 */}
           <button
             type="button"
             onClick={() => scrollToSection('skills')}
@@ -117,7 +98,6 @@ export const Hero: React.FC = () => {
             Skills
           </button>
 
-          {/* White pill 4 */}
           <button
             type="button"
             onClick={() => scrollToSection('education')}
@@ -126,7 +106,7 @@ export const Hero: React.FC = () => {
             Education
           </button>
 
-          {/* Outline pill button */}
+          {/* Outline pill button: copy email */}
           <button
             type="button"
             onClick={handleCopyEmail}
@@ -134,7 +114,8 @@ export const Hero: React.FC = () => {
             className="text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-3 hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer group"
           >
             <span>
-              Reach us: <span className="underline underline-offset-1">omar_el_amri@icloud.com</span>
+              Email me:{' '}
+              <span className="underline underline-offset-1">{DEVELOPER_PROFILE.email}</span>
             </span>
             {copied ? (
               <span className="inline-flex items-center text-xs font-medium text-emerald-400 group-hover:text-emerald-700">

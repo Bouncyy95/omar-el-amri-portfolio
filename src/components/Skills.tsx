@@ -1,9 +1,4 @@
-import React, { useState, useMemo } from 'react';
-import { ModalType } from './Modals';
-
-interface SkillsProps {
-  onOpenModal?: (type: ModalType) => void;
-}
+import React, { useState } from 'react';
 
 export interface SkillItem {
   name: string;
@@ -38,28 +33,28 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       {
         name: 'Android SDK & Jetpack Compose',
-        level: 'Expert · Senior Level',
+        level: 'Expert',
         experience: 'Production Core',
         highlight: 'Declarative UI, StateFlow, Coroutines, Custom Layouts, Lifecycle Management & Modern UI Patterns',
         ecosystem: ['Jetpack Compose', 'Android SDK', 'StateFlow', 'Coroutines', 'Material 3'],
       },
       {
         name: 'CameraX & OpenCV Image Processing',
-        level: 'Advanced Specialist',
+        level: 'Advanced',
         experience: 'Specialized Hardware',
         highlight: 'Real-time rPPG physiological signal extraction (heart rate, SpO₂, BP), FFT signal filtering, frame interpolation',
         ecosystem: ['CameraX', 'OpenCV', 'FFT Signal Processing', 'Threads & Filters', 'On-Device Processing'],
       },
       {
         name: 'Google Maps API & Location Engine',
-        level: 'Advanced Specialist',
+        level: 'Advanced',
         experience: 'Production Scaled',
         highlight: 'Real-time GPS route tracking, geofencing, turn-by-turn navigation, and interactive marker clustering',
         ecosystem: ['Google Maps API', 'Location Services', 'Real-Time Tracking', 'Route Optimization'],
       },
       {
         name: 'Cross-Platform & IoT Hardware (React Native & Bluetooth)',
-        level: 'Proficient Engineer',
+        level: 'Proficient',
         experience: 'IoT & Cross-Platform',
         highlight: 'React Native mobile interfaces, Bluetooth Sockets communication with Raspberry Pi devices, Wi-Fi pairing & firmware updates',
         ecosystem: ['React Native', 'Bluetooth Sockets', 'Raspberry Pi', 'Unit Testing', 'Git & CI/CD'],
@@ -84,21 +79,21 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       {
         name: 'Kotlin',
-        level: 'Primary Flagship',
+        level: 'Expert',
         experience: 'Core Language',
         highlight: 'Modern idioms, Coroutines, Flow, StateFlow, Sealed Classes, Type-Safe Builders & Extensions',
         ecosystem: ['Coroutines', 'StateFlow', 'Kotlin DSL', 'Functional Idioms', 'Asynchronous Pipelines'],
       },
       {
         name: 'Clean Architecture (MVVM)',
-        level: 'Architectural Standard',
+        level: 'Expert',
         experience: 'Production Methodology',
         highlight: 'Strict separation of concerns, Repository Pattern, UseCases/Interactors, decoupled Domain & Presentation layers',
         ecosystem: ['MVVM Pattern', 'Repository Pattern', 'Use Cases', 'Unidirectional Data Flow'],
       },
       {
         name: 'Java',
-        level: 'Strong Foundation',
+        level: 'Advanced',
         experience: 'Native Android',
         highlight: 'Object-oriented architecture, concurrency primitives, Android framework internals, multi-threading',
         ecosystem: ['Java OOP', 'Android Runtime', 'Multi-Threading', 'Collections Framework'],
@@ -130,28 +125,28 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       {
         name: 'Socket.IO Real-Time Engine',
-        level: 'Specialist · Real-Time',
+        level: 'Advanced',
         experience: 'Duplex WebSockets',
         highlight: 'Bidirectional events, live in-app messaging, real-time dispatch alerts, and live GPS coordinate streaming',
         ecosystem: ['Socket.IO Client', 'Real-Time Events', 'WebSocket Protocol', 'Instant Chat & Alerts'],
       },
       {
         name: 'Retrofit & RESTful APIs',
-        level: 'Expert · HTTP Layer',
+        level: 'Expert',
         experience: 'Production Standard',
         highlight: 'Type-safe HTTP requests, OkHttp interceptors, error handling, JSON serialization, and dynamic headers',
         ecosystem: ['Retrofit 2', 'OkHttp Interceptors', 'RESTful Endpoints', 'JSON Parsers'],
       },
       {
         name: 'Firebase Suite (Auth, Firestore, FCM, Crashlytics)',
-        level: 'Senior Cloud Integrator',
+        level: 'Advanced',
         experience: 'Full Stack BaaS',
         highlight: 'User authentication, real-time Firestore database, targeted push notifications with FCM, and 99%+ crash monitoring',
         ecosystem: ['Firebase Auth', 'Cloud Firestore', 'Firebase Cloud Messaging (FCM)', 'Crashlytics Monitoring'],
       },
       {
         name: 'OAuth2 & JWT Authentication',
-        level: 'Security Architecture',
+        level: 'Advanced',
         experience: 'Enterprise Auth',
         highlight: 'Secure token storage, automatic token refreshing interceptors, role-based access control (RBAC), and GDPR compliance',
         ecosystem: ['OAuth2 Handshake', 'JWT Tokens', 'Bearer Interceptors', 'Encrypted Storage'],
@@ -176,28 +171,28 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       {
         name: 'Stripe Payment Gateway',
-        level: 'Production Integration',
+        level: 'Proficient',
         experience: 'Global Checkout',
         highlight: 'Credit card tokenization, PaymentIntents, secure client-side element checkout, and Webhook verification',
         ecosystem: ['Stripe SDK', 'PaymentIntents', 'Card Processing', 'PCI Compliance'],
       },
       {
         name: 'PayPal Integration',
-        level: 'Production Integration',
+        level: 'Proficient',
         experience: 'Digital Wallet',
         highlight: 'One-touch checkout flows, subscription agreements, order authorization, and multi-currency handling',
         ecosystem: ['PayPal SDK', 'Order Capture', 'Digital Wallet', 'Recurring Billing'],
       },
       {
         name: 'Konnect Payment Gateway',
-        level: 'Regional Gateway Specialist',
+        level: 'Proficient',
         experience: 'Local Monetization',
         highlight: 'North African & regional payment integration, instant mobile transaction validation, and automated receipts',
         ecosystem: ['Konnect Gateway', 'Direct Carrier / Mobile Wallet', 'Webhooks', 'Transaction Verification'],
       },
       {
         name: 'Room Database & Offline Persistence',
-        level: 'Expert Persistence',
+        level: 'Expert',
         experience: 'Local-First Data',
         highlight: 'SQLite object mapping, DAOs, reactive Flow queries, database migrations, and offline cache synchronization',
         ecosystem: ['Room ORM', 'SQLite DAOs', 'Flow Queries', 'Schema Migrations', 'Offline Sync'],
@@ -212,46 +207,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
-export const Skills: React.FC<SkillsProps> = ({ onOpenModal }) => {
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+export const Skills: React.FC = () => {
   const [selectedSkill, setSelectedSkill] = useState<{ category: string; skill: SkillItem } | null>(null);
 
-  const filteredCategories = useMemo(() => {
-    return SKILL_CATEGORIES.map((category) => {
-      // If a category filter is active and doesn't match this category
-      if (activeCategoryFilter !== 'all' && category.id !== activeCategoryFilter) {
-        return null;
-      }
-
-      // If search query is present, filter skills inside this category
-      if (!searchQuery.trim()) {
-        return category;
-      }
-
-      const q = searchQuery.toLowerCase().trim();
-      const matchingSkills = category.skills.filter(
-        (s) =>
-          s.name.toLowerCase().includes(q) ||
-          s.highlight.toLowerCase().includes(q) ||
-          s.ecosystem.some((eco) => eco.toLowerCase().includes(q))
-      );
-
-      const categoryMatches =
-        category.title.toLowerCase().includes(q) ||
-        category.leadTech.toLowerCase().includes(q) ||
-        category.architecturalPillars.some((p) => p.toLowerCase().includes(q));
-
-      if (categoryMatches || matchingSkills.length > 0) {
-        return {
-          ...category,
-          skills: matchingSkills.length > 0 ? matchingSkills : category.skills,
-        };
-      }
-
-      return null;
-    }).filter((c): c is SkillCategory => c !== null);
-  }, [activeCategoryFilter, searchQuery]);
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section id="skills" className="py-24 sm:py-32 px-5 sm:px-8 md:px-12 max-w-7xl mx-auto border-b border-white/10">
@@ -265,117 +226,14 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenModal }) => {
             Mobile engineering depth across Android, real-time APIs, and image processing.
           </h2>
         </div>
-        <div className="flex flex-col sm:items-end gap-2 text-right">
-          <p className="text-sm text-white/50 max-w-md text-left sm:text-right">
-            Proven record delivering high-performance, real-time map, camera, and payment solutions.
-          </p>
-          <div className="text-xs font-mono text-white/40 uppercase tracking-widest flex items-center sm:justify-end gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span>4 Dedicated CV Categories</span>
-          </div>
-        </div>
-      </div>
-
-      {/* INTERACTIVE CONTROLS: CATEGORY GROUP TABS + SEARCH */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/10">
-        {/* Category Filter Tabs (4 groups + all) */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/[0.03] border border-white/10 w-fit">
-          <button
-            onClick={() => setActiveCategoryFilter('all')}
-            className={`px-3.5 py-1.5 text-xs font-mono tracking-wide rounded-lg transition-all cursor-pointer ${
-              activeCategoryFilter === 'all'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            All 4 Categories
-          </button>
-          <button
-            onClick={() => setActiveCategoryFilter('mobile-dev')}
-            className={`px-3.5 py-1.5 text-xs font-mono tracking-wide rounded-lg transition-all cursor-pointer ${
-              activeCategoryFilter === 'mobile-dev'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            01 · Mobile Development
-          </button>
-          <button
-            onClick={() => setActiveCategoryFilter('languages-arch')}
-            className={`px-3.5 py-1.5 text-xs font-mono tracking-wide rounded-lg transition-all cursor-pointer ${
-              activeCategoryFilter === 'languages-arch'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            02 · Languages & Architecture
-          </button>
-          <button
-            onClick={() => setActiveCategoryFilter('networking-apis')}
-            className={`px-3.5 py-1.5 text-xs font-mono tracking-wide rounded-lg transition-all cursor-pointer ${
-              activeCategoryFilter === 'networking-apis'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            03 · Networking & APIs
-          </button>
-          <button
-            onClick={() => setActiveCategoryFilter('payments-storage')}
-            className={`px-3.5 py-1.5 text-xs font-mono tracking-wide rounded-lg transition-all cursor-pointer ${
-              activeCategoryFilter === 'payments-storage'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            04 · Payments & Subscriptions
-          </button>
-        </div>
-
-        {/* Quick Filter Search */}
-        <div className="relative w-full md:w-72">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search CV skills (e.g. Kotlin, OpenCV, Stripe)..."
-            className="w-full px-3.5 py-2 pl-9 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-white/40 text-xs focus:outline-none focus:border-white/40 transition-colors font-body"
-          />
-          <svg
-            className="absolute left-3 top-2.5 w-3.5 h-3.5 text-white/40"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-2 text-white/40 hover:text-white text-xs"
-            >
-              ✕
-            </button>
-          )}
-        </div>
+        <p className="text-sm text-white/50 max-w-sm">
+          Proven record delivering high-performance, real-time map, camera, and payment solutions.
+        </p>
       </div>
 
       {/* 4 CATEGORY CARDS GRID */}
-      <div
-        className={`grid gap-8 ${
-          filteredCategories.length === 1
-            ? 'grid-cols-1 max-w-3xl mx-auto'
-            : filteredCategories.length === 2
-            ? 'grid-cols-1 lg:grid-cols-2'
-            : 'grid-cols-1 lg:grid-cols-2 gap-8'
-        }`}
-      >
-        {filteredCategories.map((cat) => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {SKILL_CATEGORIES.map((cat) => (
           <div
             key={cat.id}
             className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9 hover:border-white/20 transition-all duration-300 relative group overflow-hidden"
@@ -540,17 +398,15 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenModal }) => {
               >
                 Close
               </button>
-              {onOpenModal && (
-                <button
-                  onClick={() => {
-                    setSelectedSkill(null);
-                    onOpenModal('pitch');
-                  }}
-                  className="px-5 py-2 rounded-full bg-white text-black text-xs font-medium hover:bg-white/90 transition-colors cursor-pointer"
-                >
-                  Connect on this Skill
-                </button>
-              )}
+              <button
+                onClick={() => {
+                  setSelectedSkill(null);
+                  scrollToContact();
+                }}
+                className="px-5 py-2 rounded-full bg-white text-black text-xs font-medium hover:bg-white/90 transition-colors cursor-pointer"
+              >
+                Get in touch
+              </button>
             </div>
           </div>
         </div>
