@@ -86,11 +86,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Applying strict Clean Architecture with MVVM, decoupled layers, deterministic state management, and idiomatic Kotlin, strict TypeScript, and Java for scalable production codebases.',
     skills: [
       {
-        name: 'Kotlin',
+        name: 'Kotlin & Java',
         level: 'Expert',
-        experience: 'Core Language',
-        highlight: 'Modern idioms, Coroutines, Flow, StateFlow, Sealed Classes, Type-Safe Builders & Extensions',
-        ecosystem: ['Coroutines', 'StateFlow', 'Kotlin DSL', 'Functional Idioms', 'Asynchronous Pipelines'],
+        experience: 'Core Languages',
+        highlight: 'Modern Kotlin idioms, Coroutines, Flow, StateFlow, Sealed Classes, and Type-Safe Builders, on a strong Java foundation: OOP, concurrency primitives, and Android framework internals',
+        ecosystem: ['Coroutines', 'StateFlow', 'Kotlin DSL', 'Java OOP', 'Multi-Threading'],
       },
       {
         name: 'Clean Architecture (MVVM)',
@@ -98,13 +98,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         experience: 'Production Methodology',
         highlight: 'Strict separation of concerns, Repository Pattern, UseCases/Interactors, decoupled Domain & Presentation layers',
         ecosystem: ['MVVM Pattern', 'Repository Pattern', 'Use Cases', 'Unidirectional Data Flow'],
-      },
-      {
-        name: 'Java',
-        level: 'Advanced',
-        experience: 'Native Android',
-        highlight: 'Object-oriented architecture, concurrency primitives, Android framework internals, multi-threading',
-        ecosystem: ['Java OOP', 'Android Runtime', 'Multi-Threading', 'Collections Framework'],
       },
       {
         name: 'TypeScript & JavaScript',

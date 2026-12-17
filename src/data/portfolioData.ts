@@ -1,7 +1,7 @@
 export const DEVELOPER_PROFILE = {
   name: 'Omar El Amri',
   title: 'Senior Mobile Developer',
-  location: 'Sousse, Tunisia',
+  location: 'Gummersbach, Germany',
   email: 'omar_el_amri@icloud.com',
   github: 'https://github.com/OmaarElAmri',
   linkedin: 'https://linkedin.com/in/omar-el-amri',

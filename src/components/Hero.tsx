@@ -49,7 +49,7 @@ export const Hero: React.FC = () => {
       >
         {/* Eyebrow */}
         <div className="text-xs uppercase tracking-[0.25em] text-white/50 font-mono mb-4 sm:mb-5">
-          Mobile Developer · Sousse, Tunisia
+          Mobile Developer · Gummersbach, Germany
         </div>
 
         {/* Name */}

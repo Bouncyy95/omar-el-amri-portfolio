@@ -38,24 +38,33 @@ export const Sections: React.FC = () => {
               Get in touch.
             </h2>
           </div>
-          <div className="flex flex-col gap-2 max-w-sm">
+          <div className="flex flex-col gap-3 max-w-sm">
             <p className="text-sm text-white/50">
               Available for mobile engineering opportunities, architectural consultations, and technical collaborations.
             </p>
             <div className="text-xs font-mono text-white/40 uppercase tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              <span>Sousse, Tunisia · UTC+1 · Remote-ready</span>
+              <span>Gummersbach, Germany · CET (UTC+1) · Remote-ready</span>
             </div>
+            <a
+              href={resumeUrl}
+              download="EL_AMRI_OMAR_Resume.pdf"
+              className="inline-flex items-center justify-center gap-2 self-start bg-white text-black rounded-full text-sm font-medium px-5 py-2 hover:bg-black hover:text-white border border-transparent hover:border-white/40 transition-colors"
+            >
+              Download Resume
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+            </a>
           </div>
         </div>
 
         {/* Contact cards: GitHub, LinkedIn, Email, Phone/WhatsApp */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* 1. GitHub */}
-          <div
-            onClick={() => window.open('https://github.com/OmaarElAmri', '_blank', 'noopener,noreferrer')}
-            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
-          >
+          <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
@@ -68,19 +77,20 @@ export const Sections: React.FC = () => {
               </div>
               <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">GitHub</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
-                github.com/OmaarElAmri
+                <a href="https://github.com/OmaarElAmri" target="_blank" rel="noopener noreferrer" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  github.com/OmaarElAmri
+                </a>
               </h3>
               <p className="text-xs text-white/60 leading-relaxed font-light">
                 Open source repositories, Android samples, and side projects.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <a
                 href="https://github.com/OmaarElAmri"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 View Repositories ↗
@@ -89,10 +99,7 @@ export const Sections: React.FC = () => {
           </div>
 
           {/* 2. LinkedIn */}
-          <div
-            onClick={() => window.open('https://linkedin.com/in/omar-el-amri', '_blank', 'noopener,noreferrer')}
-            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
-          >
+          <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
@@ -106,19 +113,20 @@ export const Sections: React.FC = () => {
               </div>
               <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">LinkedIn</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
-                in/omar-el-amri
+                <a href="https://linkedin.com/in/omar-el-amri" target="_blank" rel="noopener noreferrer" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  in/omar-el-amri
+                </a>
               </h3>
               <p className="text-xs text-white/60 leading-relaxed font-light">
                 Professional history, recommendations, and updates.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <a
                 href="https://linkedin.com/in/omar-el-amri"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
                 className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 View Profile ↗
@@ -127,10 +135,7 @@ export const Sections: React.FC = () => {
           </div>
 
           {/* 3. Email */}
-          <div
-            onClick={(e) => handleCopy('email', 'omar_el_amri@icloud.com', e)}
-            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
-          >
+          <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
@@ -143,24 +148,27 @@ export const Sections: React.FC = () => {
               </div>
               <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">Email</div>
               <h3 className="text-lg font-medium text-white mb-2 break-all">
-                omar_el_amri@icloud.com
+                <a href="mailto:omar_el_amri@icloud.com" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  omar_el_amri@icloud.com
+                </a>
               </h3>
               <p className="text-xs text-white/60 leading-relaxed font-light">
                 Direct inbox for employment, proposals, and consultation inquiries.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
               <a
                 href="mailto:omar_el_amri@icloud.com"
-                onClick={(e) => e.stopPropagation()}
                 className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
               >
                 Send Email ↗
               </a>
               <button
                 type="button"
-                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors"
+                onClick={(e) => handleCopy('email', 'omar_el_amri@icloud.com', e)}
+                aria-label="Copy email address"
+                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
                 {copiedKey === 'email' ? 'Copied!' : 'Copy'}
               </button>
@@ -168,10 +176,7 @@ export const Sections: React.FC = () => {
           </div>
 
           {/* 4. Phone / WhatsApp */}
-          <div
-            onClick={(e) => handleCopy('phone', '+216 52 070 023', e)}
-            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
-          >
+          <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
@@ -183,19 +188,20 @@ export const Sections: React.FC = () => {
               </div>
               <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">Phone / WhatsApp</div>
               <h3 className="text-lg font-medium text-white mb-2">
-                +216 52 070 023
+                <a href="tel:+21652070023" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  +216 52 070 023
+                </a>
               </h3>
               <p className="text-xs text-white/60 leading-relaxed font-light">
                 Calls and instant messaging for quick syncs and technical discussions.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-3">
                 <a
                   href="tel:+21652070023"
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
+                    className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
                 >
                   Call ↗
                 </a>
@@ -203,15 +209,16 @@ export const Sections: React.FC = () => {
                   href="https://wa.me/21652070023"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
+                    className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
                 >
                   WhatsApp ↗
                 </a>
               </div>
               <button
                 type="button"
-                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors"
+                onClick={(e) => handleCopy('phone', '+216 52 070 023', e)}
+                aria-label="Copy phone number"
+                className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
                 {copiedKey === 'phone' ? 'Copied!' : 'Copy'}
               </button>
