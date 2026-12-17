@@ -6,6 +6,7 @@ import itchekImage from '../assets/images/itchek.webp';
 import physiologicalSignalsImage from '../assets/images/physiological-signals.webp';
 import wegestuImage from '../assets/images/wegestu.webp';
 import healthcareImage from '../assets/images/healthcare-app.webp';
+import stayorbImage from '../assets/images/stayorb-placeholder.svg';
 
 export interface Project {
   id: string;
@@ -22,6 +23,33 @@ export interface Project {
 }
 
 const PROJECTS_DATA: Project[] = [
+  {
+    "id": "stayorb",
+    "url": "https://stayorb.com",
+    "title": "Stayorb",
+    "category": "AI Assistant & Guest Operations",
+    "platform": "React Native · iOS & Android",
+    "year": "Jun 2026 – Present",
+    "description": "AI-powered guest operations app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI.",
+    "image": stayorbImage,
+    "metrics": "100+ screens · 375 test files",
+    "techStack": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "React 19",
+      "TanStack Query",
+      "Zustand",
+      "Zod",
+      "Swift",
+      "Kotlin",
+      "WebRTC",
+      "SSE",
+      "Jest",
+      "Maestro",
+      "GitHub Actions"
+    ]
+  },
   {
     "id": "physiological-signals",
     "title": "Physiological Signals App",
@@ -144,7 +172,7 @@ export const Projects: React.FC = () => {
           </h2>
         </div>
         <p className="text-sm text-white/50 max-w-sm">
-          Five production apps built at ITGATE · 2022 – 2025
+          Six production apps built at Stayorb and ITGATE · 2022 – Present
         </p>
       </div>
 
