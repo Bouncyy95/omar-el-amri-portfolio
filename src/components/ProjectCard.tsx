@@ -43,7 +43,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
       href={project.url}
       target={project.url ? '_blank' : undefined}
       rel={project.url ? 'noopener noreferrer' : undefined}
-      className={`group relative rounded-2xl border border-white/10 bg-white/[0.02] transition-colors duration-500 overflow-hidden flex flex-col justify-between ${project.url ? 'hover:border-white/30 cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4' : ''}`}
+      className={`group relative rounded-2xl card-pop duration-500 overflow-hidden flex flex-col justify-between ${project.url ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4' : ''}`}
     >
       {/* Visual Preview Slot with Parallax Canvas */}
       <div

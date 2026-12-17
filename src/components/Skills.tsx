@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface SkillItem {
   name: string;
@@ -250,7 +251,7 @@ export const Skills: React.FC = () => {
         {SKILL_CATEGORIES.map((cat) => (
           <div
             key={cat.id}
-            className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-7 sm:p-9 hover:border-white/20 transition-all duration-300 relative group overflow-hidden"
+            className="flex flex-col justify-between rounded-2xl card-pop p-7 sm:p-9 transition-all duration-300 relative group overflow-hidden"
           >
             {/* Top Atmospheric Ambient Glow Line */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -348,10 +349,16 @@ export const Skills: React.FC = () => {
         ))}
       </div>
 
-      {/* MODAL / DETAIL DRAWER POPUP FOR SPECIFIC SKILL */}
-      {selectedSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative w-full max-w-xl rounded-2xl bg-zinc-950 border border-white/20 p-6 sm:p-8 shadow-2xl text-white">
+      {/* MODAL / DETAIL DRAWER POPUP FOR SPECIFIC SKILL (portaled to body so it centers on the viewport) */}
+      {selectedSkill && createPortal(
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          onClick={() => setSelectedSkill(null)}
+        >
+          <div
+            className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-2xl bg-zinc-950 border border-white/20 p-6 sm:p-8 shadow-2xl text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-start justify-between mb-4">
               <div>
                 <div className="text-xs font-mono uppercase tracking-widest text-white/40 mb-1">
@@ -423,7 +430,8 @@ export const Skills: React.FC = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

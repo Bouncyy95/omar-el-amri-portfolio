@@ -54,7 +54,7 @@ export const Sections: React.FC = () => {
           {/* 1. GitHub */}
           <div
             onClick={() => window.open('https://github.com/OmaarElAmri', '_blank', 'noopener,noreferrer')}
-            className="group p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
+            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -91,7 +91,7 @@ export const Sections: React.FC = () => {
           {/* 2. LinkedIn */}
           <div
             onClick={() => window.open('https://linkedin.com/in/omar-el-amri', '_blank', 'noopener,noreferrer')}
-            className="group p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
+            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -129,7 +129,7 @@ export const Sections: React.FC = () => {
           {/* 3. Email */}
           <div
             onClick={(e) => handleCopy('email', 'omar_el_amri@icloud.com', e)}
-            className="group p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
+            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -170,7 +170,7 @@ export const Sections: React.FC = () => {
           {/* 4. Phone / WhatsApp */}
           <div
             onClick={(e) => handleCopy('phone', '+216 52 070 023', e)}
-            className="group p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
+            className="group p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between mb-5">

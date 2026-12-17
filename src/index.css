@@ -69,6 +69,22 @@
   }
 }
 
+/* ===== Card gradient borders ===== */
+.card-pop {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(19, 22, 34, 0.75), rgba(19, 22, 34, 0.75)) padding-box,
+    linear-gradient(135deg, rgba(129, 140, 248, 0.5), rgba(167, 139, 250, 0.3) 45%, rgba(45, 212, 191, 0.45)) border-box;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-pop:hover {
+  background:
+    linear-gradient(rgba(23, 26, 40, 0.85), rgba(23, 26, 40, 0.85)) padding-box,
+    linear-gradient(135deg, rgba(129, 140, 248, 0.9), rgba(167, 139, 250, 0.6) 45%, rgba(94, 234, 212, 0.85)) border-box;
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.12);
+}
+
 /* ===== Scroll indicator chevrons ===== */
 .scroll-chevron {
   animation: chevron-cascade 1.8s ease-in-out infinite;

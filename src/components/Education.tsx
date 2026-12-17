@@ -155,7 +155,7 @@ export const Education: React.FC = () => {
                     </div>
 
                     {/* Card Container */}
-                    <div className="flex-1 p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all duration-300">
+                    <div className="flex-1 p-6 sm:p-8 rounded-2xl card-pop transition-all duration-300">
                       {/* Meta Header */}
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-3">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -235,7 +235,7 @@ export const Education: React.FC = () => {
               {LANGUAGES_DATA.map((lang) => (
                 <div
                   key={lang.language}
-                  className="p-5 sm:p-6 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-white/25 transition-all flex flex-col justify-between"
+                  className="p-5 sm:p-6 rounded-2xl card-pop transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
