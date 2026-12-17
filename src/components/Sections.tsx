@@ -61,7 +61,7 @@ export const Sections: React.FC = () => {
           </div>
         </div>
 
-        {/* Contact cards: GitHub, LinkedIn, Email, Phone/WhatsApp */}
+        {/* Contact cards: GitHub, LinkedIn, Email, WhatsApp */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* 1. GitHub */}
           <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
@@ -175,52 +175,49 @@ export const Sections: React.FC = () => {
             </div>
           </div>
 
-          {/* 4. Phone / WhatsApp */}
+          {/* 4. WhatsApp */}
           <div className="group relative p-6 rounded-2xl card-pop transition-all duration-300 flex flex-col justify-between gap-6 focus-within:ring-2 focus-within:ring-indigo-300/70">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                   </svg>
                 </div>
-                <span className="text-xs font-mono uppercase text-emerald-400/80">Call & Chat</span>
+                <span className="text-xs font-mono uppercase text-emerald-400/80">Chat</span>
               </div>
-              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">Phone / WhatsApp</div>
+              <div className="text-xs text-white/50 font-mono uppercase tracking-wider mb-1">WhatsApp</div>
               <h3 className="text-lg font-medium text-white mb-2">
-                <a href="tel:+21652070023" className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']">
-                  +216 52 070 023
-                </a>
-              </h3>
-              <p className="text-xs text-white/60 leading-relaxed font-light">
-                Calls and instant messaging for quick syncs and technical discussions.
-              </p>
-            </div>
-
-            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-3">
-                <a
-                  href="tel:+21652070023"
-                    className="text-white/70 hover:text-white underline underline-offset-2 transition-colors"
-                >
-                  Call ↗
-                </a>
                 <a
                   href="https://wa.me/21652070023"
                   target="_blank"
                   rel="noopener noreferrer"
-                    className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
+                  className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                 >
-                  WhatsApp ↗
+                  +216 52 070 023
                 </a>
-              </div>
+              </h3>
+              <p className="text-xs text-white/60 leading-relaxed font-light">
+                Instant messaging for quick syncs and technical discussions.
+              </p>
+            </div>
+
+            <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+              <a
+                href="https://wa.me/21652070023"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
+              >
+                Chat on WhatsApp ↗
+              </a>
               <button
                 type="button"
-                onClick={(e) => handleCopy('phone', '+216 52 070 023', e)}
-                aria-label="Copy phone number"
+                onClick={(e) => handleCopy('whatsapp', '+216 52 070 023', e)}
+                aria-label="Copy WhatsApp number"
                 className="px-3 py-1 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
-                {copiedKey === 'phone' ? 'Copied!' : 'Copy'}
+                {copiedKey === 'whatsapp' ? 'Copied!' : 'Copy'}
               </button>
             </div>
           </div>
@@ -247,7 +244,7 @@ export const Sections: React.FC = () => {
           </div>
 
           <div className="text-white/40 font-mono">
-            omar_el_amri@icloud.com · +216 52 070 023
+            omar_el_amri@icloud.com · WhatsApp +216 52 070 023
           </div>
         </div>
       </footer>

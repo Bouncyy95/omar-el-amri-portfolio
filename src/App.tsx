@@ -7,11 +7,14 @@ import { Sections } from './components/Sections';
 export default function App() {
   return (
     <div className="relative w-full min-h-screen overflow-x-hidden font-body select-text scroll-smooth bg-[#0b0d14] text-white">
-      {/* Aurora backdrop: slow-drifting indigo & teal glows */}
+      {/* Aurora backdrop: drifting glows that crossfade between hues */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="aurora-blob aurora-indigo" />
-        <div className="aurora-blob aurora-teal" />
-        <div className="aurora-blob aurora-violet" />
+        <div className="aurora-blob aurora-a1" />
+        <div className="aurora-blob aurora-a2" />
+        <div className="aurora-blob aurora-b1" />
+        <div className="aurora-blob aurora-b2" />
+        <div className="aurora-blob aurora-c1" />
+        <div className="aurora-blob aurora-c2" />
       </div>
       <div
         className="fixed inset-0 z-0 pointer-events-none opacity-[0.035]"

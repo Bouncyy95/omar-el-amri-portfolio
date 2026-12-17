@@ -7,65 +7,102 @@
   --text-color: #ffffff;
 }
 
-/* ===== Aurora background ===== */
+/* ===== Aurora background =====
+   Each glow is a pair of overlapping blobs in two hues; crossfading their
+   opacity shifts the color in place. Only opacity and transform animate,
+   so the blurred layers are never re-rasterized per frame. */
 .aurora-blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
-.aurora-indigo {
-  width: 55vw;
-  height: 55vw;
-  min-width: 480px;
-  min-height: 480px;
-  top: -20%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 65%);
-  animation: aurora-drift-a 26s ease-in-out infinite alternate;
+/* Glow A: top-left, behind the hero text (indigo <-> magenta) */
+.aurora-a1,
+.aurora-a2 {
+  width: 60vw;
+  height: 60vw;
+  min-width: 520px;
+  min-height: 520px;
+  top: -22%;
+  left: -12%;
+}
+.aurora-a1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.32), transparent 65%);
+  animation: aurora-drift-a 22s ease-in-out infinite alternate, aurora-fade 14s ease-in-out infinite;
+}
+.aurora-a2 {
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.24), transparent 65%);
+  animation: aurora-drift-a 22s ease-in-out infinite alternate, aurora-fade 14s ease-in-out -7s infinite;
 }
 
-.aurora-teal {
-  width: 45vw;
-  height: 45vw;
-  min-width: 400px;
-  min-height: 400px;
+/* Glow B: bottom-right (teal <-> sky blue) */
+.aurora-b1,
+.aurora-b2 {
+  width: 48vw;
+  height: 48vw;
+  min-width: 420px;
+  min-height: 420px;
   bottom: -25%;
   right: -10%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.13), transparent 65%);
-  animation: aurora-drift-b 32s ease-in-out infinite alternate;
+}
+.aurora-b1 {
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 65%);
+  animation: aurora-drift-b 28s ease-in-out infinite alternate, aurora-fade 17s ease-in-out infinite;
+}
+.aurora-b2 {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 65%);
+  animation: aurora-drift-b 28s ease-in-out infinite alternate, aurora-fade 17s ease-in-out -8.5s infinite;
 }
 
-.aurora-violet {
-  width: 38vw;
-  height: 38vw;
-  min-width: 340px;
-  min-height: 340px;
-  top: 30%;
-  right: 20%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent 65%);
-  animation: aurora-drift-c 38s ease-in-out infinite alternate;
+/* Glow C: center-right (violet <-> cyan) */
+.aurora-c1,
+.aurora-c2 {
+  width: 40vw;
+  height: 40vw;
+  min-width: 360px;
+  min-height: 360px;
+  top: 25%;
+  right: 18%;
+}
+.aurora-c1 {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 65%);
+  animation: aurora-drift-c 32s ease-in-out infinite alternate, aurora-fade 20s ease-in-out infinite;
+}
+.aurora-c2 {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 65%);
+  animation: aurora-drift-c 32s ease-in-out infinite alternate, aurora-fade 20s ease-in-out -10s infinite;
+}
+
+@keyframes aurora-fade {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.1; }
 }
 
 @keyframes aurora-drift-a {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(8vw, 6vh, 0) scale(1.15); }
+  to   { transform: translate3d(10vw, 8vh, 0) scale(1.18); }
 }
 
 @keyframes aurora-drift-b {
   from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to   { transform: translate3d(-7vw, -8vh, 0) scale(0.95); }
+  to   { transform: translate3d(-9vw, -10vh, 0) scale(0.92); }
 }
 
 @keyframes aurora-drift-c {
   from { transform: translate3d(0, 0, 0) scale(0.95); }
-  to   { transform: translate3d(-6vw, 7vh, 0) scale(1.1); }
+  to   { transform: translate3d(-8vw, 9vh, 0) scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob {
     animation: none;
+  }
+  .aurora-a2,
+  .aurora-b2,
+  .aurora-c2 {
+    opacity: 0.35;
   }
 }
 
