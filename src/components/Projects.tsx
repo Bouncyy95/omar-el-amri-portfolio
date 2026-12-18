@@ -27,11 +27,12 @@ const PROJECTS_DATA: Project[] = [
   {
     "id": "stayorb",
     "url": "https://stayorb.com",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.stayorb.app",
     "title": "Stayorb",
     "category": "AI Assistant & Guest Operations",
     "platform": "React Native · iOS & Android",
     "year": "Jun 2026 – Present",
-    "description": "AI-powered guest operations app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI.",
+    "description": "AI-powered guest operations app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play.",
     "image": stayorbImage,
     "imageFit": "contain",
     "metrics": "100+ screens · 375 test files",
