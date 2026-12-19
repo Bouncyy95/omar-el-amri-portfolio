@@ -21,7 +21,7 @@ const ACADEMIC_DATA: EducationItem[] = [
   {
     id: 'software-engineer-epi',
     degree: 'Engineering Degree in Software Engineering',
-    institution: 'EPI – International Polytechnic School',
+    institution: 'EPI – International Multidisciplinary School',
     institutionUrl: 'https://www.episup.com/',
     location: 'Sousse, Tunisia',
     period: '2018 – 2021',

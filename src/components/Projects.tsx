@@ -28,11 +28,11 @@ const PROJECTS_DATA: Project[] = [
     "id": "stayorb",
     "url": "https://stayorb.com",
     "playStoreUrl": "https://play.google.com/store/apps/details?id=com.stayorb.app",
-    "title": "Stayorb",
-    "category": "AI Assistant & Guest Operations",
+    "title": "StayOrb",
+    "category": "AI Assistant & Property Management",
     "platform": "React Native · iOS & Android",
-    "year": "Jun 2026 – Present",
-    "description": "AI-powered guest operations app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play.",
+    "year": "Aug 2026 – Present",
+    "description": "AI-powered property-management app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play.",
     "image": stayorbImage,
     "imageFit": "contain",
     "metrics": "100+ screens · 375 test files",
@@ -177,7 +177,7 @@ export const Projects: React.FC = () => {
           </h2>
         </div>
         <p className="text-sm text-white/60 max-w-sm">
-          Six production apps built at Stayorb and ITGATE · 2022 – Present
+          Six production apps built at StayOrb and ITGate Group · 2022 – Present
         </p>
       </div>
 
