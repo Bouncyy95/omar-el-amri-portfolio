@@ -1,29 +1,37 @@
 # Resume source
 
-`build.mjs` regenerates `src/assets/EL_AMRI_OMAR_Resume.pdf` (the file behind the
-website's "Download Resume" buttons) from the HTML template inside the script.
+`build.mjs` regenerates both CV PDFs in `src/assets/` from the `CONTENT`
+objects inside the script (the files behind the website's download buttons):
+
+- `EL_AMRI_OMAR_Resume.pdf` — English (`CONTENT.en`)
+- `EL_AMRI_OMAR_Lebenslauf.pdf` — German (`CONTENT.de`)
 
 ## Edit
 
-Open `build.mjs` and change the text in the `html` template (profile, jobs,
-bullets, languages). `photo.jpg` is the CV photo; replace it with another
-~470×700 JPEG to swap the picture.
+Open `build.mjs` and change the strings in `CONTENT.en` and `CONTENT.de` —
+keep them in sync (same shape: profile, skills, jobs, education, languages).
+Shared tech/skill lists live once in `SKILL_P`; shared URLs in `U`. `photo.jpg`
+is the CV photo; replace it with another ~470×700 JPEG to swap the picture.
+
+German prose runs longer, so `CONTENT.de.squeeze` holds a small CSS override
+that tightens spacing to keep it on one page; adjust it if German content grows.
 
 ## Build
 
 ```sh
 npm i --no-save playwright-core   # once per machine; uses installed Chrome
-node resume/build.mjs             # writes src/assets/EL_AMRI_OMAR_Resume.pdf
+node resume/build.mjs             # writes both PDFs into src/assets/
 ```
 
 If Chrome isn't installed, use `npm i --no-save playwright` and
 `npx playwright install chromium` instead.
 
-The script prints `OK: 1 page` on success; a WARNING means the content
-overflowed to a second page — tighten spacing or shorten text. It also prints
-`overflow [...]` — anything listed there besides the photo `<img>` (which is
-clipped by design) sticks out of the page horizontally.
+The script prints `OK [en]` / `OK [de]` per language on success and exits
+non-zero if either overflows to a second page (`WARNING [..]`) — tighten its
+`squeeze` or shorten text. It also prints `[..] overflow [...]` for anything
+sticking out horizontally (the photo `<img>` is excluded; it is clipped by
+design).
 
 Fonts (Alegreya, OFL license) and Font Awesome icons (CC BY 4.0) are vendored
 in `fonts/` and `icons/` so the build is self-contained. After rebuilding,
-commit the changed PDF; the site bundles it from `src/assets/`.
+commit the changed PDFs; the site bundles them from `src/assets/`.

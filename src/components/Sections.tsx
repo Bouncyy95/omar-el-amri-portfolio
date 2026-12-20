@@ -1,5 +1,6 @@
 import React from 'react';
 import resumeUrl from '../assets/EL_AMRI_OMAR_Resume.pdf';
+import resumeDeUrl from '../assets/EL_AMRI_OMAR_Lebenslauf.pdf';
 import { Projects } from './Projects';
 import { Skills } from './Skills';
 import { Education } from './Education';
@@ -45,18 +46,32 @@ export const Sections: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
               <span>Gummersbach, Germany · CET (UTC+1) · Remote-ready</span>
             </div>
-            <a
-              href={resumeUrl}
-              download="EL_AMRI_OMAR_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 self-start bg-white text-black rounded-full text-sm font-medium min-h-11 px-5 hover:bg-black hover:text-white border border-transparent hover:border-white/40 transition-colors"
-            >
-              Download Resume
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3v12" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 21h14" />
-              </svg>
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={resumeUrl}
+                download="EL_AMRI_OMAR_Resume.pdf"
+                className="inline-flex items-center justify-center gap-2 bg-white text-black rounded-full text-sm font-medium min-h-11 px-5 hover:bg-black hover:text-white border border-transparent hover:border-white/40 transition-colors"
+              >
+                Download Resume
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+              </a>
+              <a
+                href={resumeDeUrl}
+                download="EL_AMRI_OMAR_Lebenslauf.pdf"
+                className="inline-flex items-center justify-center gap-2 bg-transparent text-white rounded-full text-sm font-medium min-h-11 px-5 border border-white/40 hover:bg-white hover:text-black transition-colors"
+              >
+                Lebenslauf (Deutsch)
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -236,6 +251,7 @@ export const Sections: React.FC = () => {
 
           <div className="flex flex-wrap justify-center items-center gap-x-6 text-white/70">
             <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Download Resume</a>
+            <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Lebenslauf (DE)</a>
             <a href="#projects" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Projects</a>
             <a href="#skills" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Skills</a>
             <a href="#education" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Education</a>
