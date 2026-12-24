@@ -203,12 +203,12 @@ export const Sections: React.FC = () => {
               <div className="text-xs text-white/60 font-mono uppercase tracking-wider mb-1">WhatsApp</div>
               <h3 className="text-lg font-medium text-white mb-2">
                 <a
-                  href="https://wa.me/21652070023"
+                  href="https://wa.me/4915206952679"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                 >
-                  +216 52 070 023
+                  +49 1520 6952679
                 </a>
               </h3>
               <p className="text-xs text-white/60 leading-relaxed font-light">
@@ -218,7 +218,7 @@ export const Sections: React.FC = () => {
 
             <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
               <a
-                href="https://wa.me/21652070023"
+                href="https://wa.me/4915206952679"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors"
@@ -227,7 +227,7 @@ export const Sections: React.FC = () => {
               </a>
               <button
                 type="button"
-                onClick={() => copy('whatsapp', '+216 52 070 023')}
+                onClick={() => copy('whatsapp', '+49 1520 6952679')}
                 aria-label="Copy WhatsApp number"
                 className="min-h-11 md:min-h-8 px-4 rounded-full border border-white/20 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
@@ -260,7 +260,7 @@ export const Sections: React.FC = () => {
 
           <div className="text-white/60 font-mono flex flex-wrap justify-center gap-x-4 gap-y-1">
             <span className="whitespace-nowrap">omar_el_amri@icloud.com</span>
-            <span className="whitespace-nowrap">WhatsApp +216 52 070 023</span>
+            <span className="whitespace-nowrap">WhatsApp +49 1520 6952679</span>
           </div>
         </div>
       </footer>

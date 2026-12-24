@@ -21,7 +21,7 @@ const U={stayorb:'https://play.google.com/store/apps/details?id=com.stayorb.app'
   socket:'http://socket.io/',epi:'https://www.episup.com/',essths:'http://www.essths.rnu.tn/public/'};
 const stayCo=(note)=>a(U.stayorb,'StayOrb')+` <b style="font-style:normal">(${note})</b>`;
 
-const contact=(location)=>`<a href="tel:+21652070023">${ic('solid/phone')}+216 52 070 023</a><a href="https://linkedin.com/in/omar-el-amri">${ic('brands/square-linkedin')}<span class="u">/in/omar-el-amri</span></a><span>${ic('solid/location-dot')}${location}</span><a href="https://github.com/OmaarElAmri">${ic('brands/github')}<span class="u">OmaarElAmri</span></a><a href="mailto:omar_el_amri@icloud.com">${ic('solid/envelope')}omar_el_amri@icloud.com</a>`;
+const contact=(location)=>`<a href="tel:+4915206952679">${ic('solid/phone')}+49 1520 6952679</a><a href="https://linkedin.com/in/omar-el-amri">${ic('brands/square-linkedin')}<span class="u">/in/omar-el-amri</span></a><span>${ic('solid/location-dot')}${location}</span><a href="https://github.com/OmaarElAmri">${ic('brands/github')}<span class="u">OmaarElAmri</span></a><a href="mailto:omar_el_amri@icloud.com">${ic('solid/envelope')}omar_el_amri@icloud.com</a>`;
 
 const page=(C)=>`<!doctype html><html lang="${C.lang}"><head><meta charset="utf-8"><title>${C.docTitle}</title>
 <style>${faces}
