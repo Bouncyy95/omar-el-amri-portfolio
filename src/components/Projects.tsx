@@ -56,28 +56,6 @@ const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    "id": "physiological-signals",
-    "title": "Physiological Signals App",
-    "category": "Health & Image Processing",
-    "platform": "Android · Kotlin",
-    "year": "Aug 2024 – Sep 2025",
-    "description": "Real-time rPPG mobile app estimating heart rate, SpO₂, and blood pressure from facial video. Implemented signal processing with CameraX, including FFT, filtering, and interpolation, with on-device processing and server-side aggregation. Added Bluetooth communication with Raspberry Pi devices for Wi-Fi setup, app updates, and receiving camera images.",
-    "image": physiologicalSignalsImage,
-    "imageFit": "contain",
-    "metrics": "Real-time rPPG",
-    "techStack": [
-      "Kotlin",
-      "OpenCV",
-      "CameraX",
-      "Socket.IO",
-      "Threads",
-      "Bluetooth Sockets",
-      "Retrofit",
-      "Room",
-      "Raspberry Pi"
-    ]
-  },
-  {
     "id": "ecoshare",
     "url": "https://myecoshare.com",
     "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ecoshare",
@@ -97,6 +75,28 @@ const PROJECTS_DATA: Project[] = [
       "Firebase",
       "Konnect",
       "Socket.IO"
+    ]
+  },
+  {
+    "id": "physiological-signals",
+    "title": "Physiological Signals App",
+    "category": "Health & Image Processing",
+    "platform": "Android · Kotlin",
+    "year": "Aug 2024 – Sep 2025",
+    "description": "Real-time rPPG mobile app estimating heart rate, SpO₂, and blood pressure from facial video. Implemented signal processing with CameraX, including FFT, filtering, and interpolation, with on-device processing and server-side aggregation. Added Bluetooth communication with Raspberry Pi devices for Wi-Fi setup, app updates, and receiving camera images.",
+    "image": physiologicalSignalsImage,
+    "imageFit": "contain",
+    "metrics": "Real-time rPPG",
+    "techStack": [
+      "Kotlin",
+      "OpenCV",
+      "CameraX",
+      "Socket.IO",
+      "Threads",
+      "Bluetooth Sockets",
+      "Retrofit",
+      "Room",
+      "Raspberry Pi"
     ]
   },
   {
