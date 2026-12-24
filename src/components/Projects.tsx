@@ -184,7 +184,7 @@ export const Projects: React.FC = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:gap-16">
         {PROJECTS_DATA.map((project) => (
           <ProjectCard
             key={project.id}

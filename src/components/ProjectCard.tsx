@@ -38,14 +38,70 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
   };
 
   return (
-    <div className="group relative rounded-2xl card-pop duration-500 overflow-hidden flex flex-col justify-between">
+    <div className="group relative rounded-2xl card-pop duration-500 overflow-hidden flex flex-col">
+      {/* Card Content & Metadata (above the picture) */}
+      <div className="p-6 sm:p-8 md:p-10 pb-5 sm:pb-6">
+        <div className="text-xs text-white/60 leading-relaxed mb-2">
+          {project.category} · <span className="font-mono">{project.platform}</span>
+        </div>
+
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-4">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium text-white transition-colors">
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="outline-none hover:text-white/80 transition-colors focus-visible:underline focus-visible:underline-offset-4"
+              >
+                {project.title} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
+          <span className="text-xs font-mono text-white/60 shrink-0">{project.metrics}</span>
+        </div>
+
+        <p className="text-white/70 text-sm sm:text-base leading-relaxed font-light max-w-3xl">
+          {project.description}
+        </p>
+
+        {(project.playStoreUrl || project.appStoreUrl) && (
+          <div className="relative z-10 flex flex-wrap items-center gap-x-4 mt-4 text-sm">
+            {project.playStoreUrl && (
+              <a
+                href={project.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} on Google Play`}
+                className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
+              >
+                Google Play ↗
+              </a>
+            )}
+            {project.appStoreUrl && (
+              <a
+                href={project.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} on the App Store`}
+                className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
+              >
+                App Store ↗
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* Visual Preview Slot with Parallax Canvas */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-950 border-b border-white/10 select-none"
+        className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-950 border-y border-white/10 select-none"
       >
         {/* Parallax Container: Slightly scaled up (1.08x to 1.15x) to allow fluid translations without exposing clipping boundaries */}
         <div
@@ -116,67 +172,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
         </button>
       </div>
 
-      {/* Card Content & Metadata */}
-      <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
-        <div>
-          <div className="text-xs text-white/60 leading-relaxed mb-2">
-            {project.category} · <span className="font-mono">{project.platform}</span>
-          </div>
-
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-3">
-            <h3 className="text-2xl font-medium text-white group-hover:text-white transition-colors">
-              {project.url ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-white focus-visible:after:-outline-offset-4"
-                >
-                  {project.title} <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                project.title
-              )}
-            </h3>
-            <span className="text-xs font-mono text-white/60 shrink-0">{project.metrics}</span>
-          </div>
-
-          <p className="text-white/60 text-sm leading-relaxed mb-6 font-light">
-            {project.description}
-          </p>
-
-          {(project.playStoreUrl || project.appStoreUrl) && (
-            <div className="relative z-10 flex flex-wrap items-center gap-x-4 -mt-3 mb-3 text-sm">
-              {project.playStoreUrl && (
-                <a
-                  href={project.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on Google Play`}
-                  className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  Google Play ↗
-                </a>
-              )}
-              {project.appStoreUrl && (
-                <a
-                  href={project.appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} on the App Store`}
-                  className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  App Store ↗
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Tech stack */}
-        <div className="pt-4 border-t border-white/10 text-white/60 text-[11px] leading-relaxed font-mono">
-          {project.techStack.join(' · ')}
-        </div>
+      {/* Tech stack */}
+      <div className="p-6 sm:p-8 md:p-10 pt-5 sm:pt-6 text-white/60 text-[11px] sm:text-xs leading-relaxed font-mono">
+        {project.techStack.join(' · ')}
       </div>
     </div>
   );
