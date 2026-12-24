@@ -15,6 +15,7 @@ const job=(t,co,when,items)=>`<div class="job"><div class="row"><span><b>${t},</
 
 // Shared URLs and links reused by both languages
 const U={stayorb:'https://play.google.com/store/apps/details?id=com.stayorb.app',
+  stayorbAppStore:'https://apps.apple.com/de/app/stayorb/id6850423276?l=en-GB',
   ecoshare:'https://play.google.com/store/apps/details?id=com.ecoshare&hl=en',
   itchek:'https://play.google.com/store/apps/details?id=com.itchek&hl=en',
   konnectEn:'https://konnect.network/en/',konnect:'https://konnect.network/',
@@ -65,7 +66,7 @@ const CONTENT={
     L:{profile:'Profile',skills:'Skills',work:'Work experience',education:'Education',languages:'Languages'},
     profile:'Mobile engineer with 4+ years shipping production apps on Android (Kotlin, Jetpack Compose) and cross-platform (React Native, Expo, TypeScript), with native Swift and Kotlin modules. Currently lead developer of StayOrb’s AI property-management app for iOS and Android. Based in Gummersbach with an Opportunity Card (Chancenkarte); available immediately, on-site or remote across Germany.',
     skills:[{h:'Languages & Architecture',p:SKILL_P[0]},{h:'Networking, AI & APIs',p:SKILL_P[1]},{h:'Mobile Development',p:SKILL_P[2]},{h:'Payments & Subscriptions',p:SKILL_P[3]}],
-    stayorb:{title:'AI Property-Management App',co:stayCo('live on Google Play'),when:'August 2026 – Present &nbsp;|&nbsp; Remote · Montreal, Canada',bullets:[
+    stayorb:{title:'AI Property-Management App',co:stayCo(`Google Play &amp; ${a(U.stayorbAppStore,'App Store')}`),when:'August 2026 – Present &nbsp;|&nbsp; Remote · Montreal, Canada',bullets:[
       'Lead developer of an AI-powered property-management app for iOS and Android, built with Expo and React Native.',
       'Built a streaming AI assistant with voice input, WebRTC calls, and file and photo understanding, with answers that act through charts, deep links, and confirmation cards.',
       'Shipped 100+ offline-first screens in six languages including German, with native Swift and Kotlin modules for home-screen widgets and Live Activities, Face ID, and two-factor authentication, backed by 375 test files under CI.',
@@ -77,7 +78,7 @@ const CONTENT={
         'Implemented real-time signal processing (FFT, filtering, interpolation) with CameraX; performed on-device processing and server-side aggregation.',
         'Built Bluetooth communication with Raspberry Pi devices to join Wi-Fi, deploy app updates, and receive images from onboard cameras.',
         '<b>Tech Stack:</b> Kotlin, OpenCV, CameraX, Socket.IO, Threads, Bluetooth sockets, Retrofit, Room, Raspberry Pi.']},
-      {t:a(U.ecoshare,'Ecoshare')+' (live on Google Play and the App Store)',bullets:[
+      {t:a(U.ecoshare,'Ecoshare')+' (live on Google Play)',bullets:[
         'Created a ride-sharing platform for school transport optimization with real-time route tracking (Google Maps), QR validation, and chat features.',
         'Integrated subscription payments, improving user retention and monetization.',
         `<b>Tech Stack:</b> Kotlin, MVVM, Jetpack Compose, Room, Retrofit, Firebase, ${a(U.konnect,'Konnect')} (payments), Socket.IO`]},
@@ -85,7 +86,7 @@ const CONTENT={
         'Built a LinkedIn-style recruitment platform enabling users to create profiles, search jobs, and connect with employers.',
         'Implemented real-time chat, job filtering, and push notifications to improve user engagement and retention.',
         '<b>Tech Stack:</b> Kotlin, MVVM, Jetpack Compose, Retrofit, Room, Firebase, Socket.IO']},
-      {t:a(U.itchek,'ITCHEK')+' (live on Google Play and the App Store)',bullets:[
+      {t:a(U.itchek,'ITCHEK')+' (live on Google Play)',bullets:[
         'Developed a service marketplace app connecting users with verified professionals across multiple fields.',
         `Integrated Stripe payments, real-time ${a(U.socket,'Socket.IO')} alerts, and Google Maps location services.`,
         'Delivered a scalable backend communication layer and reduced app crashes by 20% through Firebase monitoring.',
@@ -107,7 +108,7 @@ const CONTENT={
     L:{profile:'Profil',skills:'Kenntnisse',work:'Berufserfahrung',education:'Ausbildung',languages:'Sprachen'},
     profile:'Mobile Engineer mit über 4 Jahren Erfahrung in der Entwicklung produktiver Apps für Android (Kotlin, Jetpack Compose) und plattformübergreifend (React Native, Expo, TypeScript), inklusive nativer Swift- und Kotlin-Module. Aktuell leitender Entwickler der KI-Property-Management-App von StayOrb für iOS und Android. Wohnhaft in Gummersbach mit Chancenkarte; ab sofort verfügbar, vor Ort oder remote deutschlandweit.',
     skills:[{h:'Programmiersprachen & Architektur',p:SKILL_P[0]},{h:'Networking, KI & APIs',p:SKILL_P[1]},{h:'Mobile Entwicklung',p:SKILL_P[2]},{h:'Zahlungen & Abonnements',p:SKILL_P[3]}],
-    stayorb:{title:'KI-Property-Management-App',co:stayCo('im Google Play Store verfügbar'),when:'August 2026 – heute &nbsp;|&nbsp; Remote · Montreal, Kanada',bullets:[
+    stayorb:{title:'KI-Property-Management-App',co:stayCo(`Google Play &amp; ${a(U.stayorbAppStore,'App Store')}`),when:'August 2026 – heute &nbsp;|&nbsp; Remote · Montreal, Kanada',bullets:[
       'Leitender Entwickler einer KI-gestützten Property-Management-App für iOS und Android, umgesetzt mit Expo und React Native.',
       'Streaming-KI-Assistent mit Spracheingabe, WebRTC-Anrufen sowie Datei- und Fotoverständnis entwickelt, mit Antworten, die über Diagramme, Deeplinks und Bestätigungskarten handeln.',
       'Über 100 Offline-First-Screens in sechs Sprachen inkl. Deutsch ausgeliefert, mit nativen Swift- und Kotlin-Modulen für Homescreen-Widgets und Live Activities, Face ID und Zwei-Faktor-Authentifizierung, abgesichert durch 375 Testdateien in der CI.',
@@ -119,7 +120,7 @@ const CONTENT={
         'Echtzeit-Signalverarbeitung (FFT, Filterung, Interpolation) mit CameraX umgesetzt; On-Device-Verarbeitung und serverseitige Aggregation.',
         'Bluetooth-Kommunikation mit Raspberry-Pi-Geräten aufgebaut, um WLAN beizutreten, App-Updates auszuliefern und Bilder von Onboard-Kameras zu empfangen.',
         '<b>Tech Stack:</b> Kotlin, OpenCV, CameraX, Socket.IO, Threads, Bluetooth sockets, Retrofit, Room, Raspberry Pi.']},
-      {t:a(U.ecoshare,'Ecoshare')+' (im Google Play Store & App Store verfügbar)',bullets:[
+      {t:a(U.ecoshare,'Ecoshare')+' (im Google Play Store verfügbar)',bullets:[
         'Ride-Sharing-Plattform zur Optimierung des Schülertransports mit Echtzeit-Routenverfolgung (Google Maps), QR-Validierung und Chat entwickelt.',
         'Abo-Zahlungen integriert und damit Nutzerbindung und Monetarisierung verbessert.',
         `<b>Tech Stack:</b> Kotlin, MVVM, Jetpack Compose, Room, Retrofit, Firebase, ${a(U.konnect,'Konnect')} (Zahlungen), Socket.IO`]},
@@ -127,7 +128,7 @@ const CONTENT={
         'LinkedIn-ähnliche Recruiting-Plattform entwickelt, auf der Nutzer Profile anlegen, Jobs suchen und mit Arbeitgebern in Kontakt treten.',
         'Echtzeit-Chat, Job-Filter und Push-Benachrichtigungen implementiert, um Engagement und Nutzerbindung zu steigern.',
         '<b>Tech Stack:</b> Kotlin, MVVM, Jetpack Compose, Retrofit, Room, Firebase, Socket.IO']},
-      {t:a(U.itchek,'ITCHEK')+' (im Google Play Store & App Store verfügbar)',bullets:[
+      {t:a(U.itchek,'ITCHEK')+' (im Google Play Store verfügbar)',bullets:[
         'Service-Marktplatz entwickelt, der Nutzer mit verifizierten Fachkräften aus verschiedenen Bereichen verbindet.',
         `Stripe-Zahlungen, Echtzeit-${a(U.socket,'Socket.IO')}-Benachrichtigungen und Google-Maps-Standortdienste integriert.`,
         'Skalierbare Backend-Kommunikationsschicht geliefert und App-Abstürze durch Firebase-Monitoring um 20 % reduziert.',

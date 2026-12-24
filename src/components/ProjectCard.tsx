@@ -145,16 +145,31 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
             {project.description}
           </p>
 
-          {project.playStoreUrl && (
-            <a
-              href={project.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} on Google Play`}
-              className="relative z-10 inline-flex items-center min-h-11 md:min-h-8 -mt-3 mb-3 text-sm text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
-            >
-              Google Play ↗
-            </a>
+          {(project.playStoreUrl || project.appStoreUrl) && (
+            <div className="relative z-10 flex flex-wrap items-center gap-x-4 -mt-3 mb-3 text-sm">
+              {project.playStoreUrl && (
+                <a
+                  href={project.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} on Google Play`}
+                  className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  Google Play ↗
+                </a>
+              )}
+              {project.appStoreUrl && (
+                <a
+                  href={project.appStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} on the App Store`}
+                  className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  App Store ↗
+                </a>
+              )}
+            </div>
           )}
         </div>
 

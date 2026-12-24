@@ -19,6 +19,7 @@ export interface Project {
   imageFit?: 'cover' | 'contain';
   url?: string;
   playStoreUrl?: string;
+  appStoreUrl?: string;
   metrics: string;
   techStack: string[];
 }
@@ -28,11 +29,12 @@ const PROJECTS_DATA: Project[] = [
     "id": "stayorb",
     "url": "https://stayorb.com",
     "playStoreUrl": "https://play.google.com/store/apps/details?id=com.stayorb.app",
+    "appStoreUrl": "https://apps.apple.com/de/app/stayorb/id6850423276?l=en-GB",
     "title": "StayOrb",
     "category": "AI Assistant & Property Management",
     "platform": "React Native · iOS & Android",
     "year": "Aug 2026 – Present",
-    "description": "AI-powered property-management app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play.",
+    "description": "AI-powered property-management app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play and the App Store.",
     "image": stayorbImage,
     "imageFit": "contain",
     "metrics": "100+ screens · 375 test files",
@@ -83,7 +85,7 @@ const PROJECTS_DATA: Project[] = [
     "category": "School Transport & Ride Sharing",
     "platform": "Android · iOS",
     "year": "Jan 2024 – Jul 2024",
-    "description": "Ride-sharing platform for school transport optimization with real-time Google Maps route tracking, QR validation, and chat. Integrated subscription payments to support user retention and monetization. Available on Google Play and the App Store.",
+    "description": "Ride-sharing platform for school transport optimization with real-time Google Maps route tracking, QR validation, and chat. Integrated subscription payments to support user retention and monetization. Available on Google Play.",
     "image": ecoshareImage,
     "metrics": "Live route tracking",
     "techStack": [
@@ -124,7 +126,7 @@ const PROJECTS_DATA: Project[] = [
     "category": "Professional Services Marketplace",
     "platform": "Android · iOS",
     "year": "Jan 2023 – Jul 2023",
-    "description": "Service marketplace connecting users with verified professionals across multiple fields. Integrated Stripe payments, real-time Socket.IO alerts, and Google Maps location services. Built a scalable backend communication layer and reduced app crashes by 20% through Firebase monitoring. Available on Google Play and the App Store.",
+    "description": "Service marketplace connecting users with verified professionals across multiple fields. Integrated Stripe payments, real-time Socket.IO alerts, and Google Maps location services. Built a scalable backend communication layer and reduced app crashes by 20% through Firebase monitoring. Available on Google Play.",
     "image": itchekImage,
     "imageFit": "contain",
     "metrics": "20% fewer crashes",
