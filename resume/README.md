@@ -13,8 +13,9 @@ keep them in sync (same shape: profile, skills, jobs, education, languages).
 Shared tech/skill lists live once in `SKILL_P`; shared URLs in `U`. `photo.jpg`
 is the CV photo; replace it with another ~470×700 JPEG to swap the picture.
 
-German prose runs longer, so `CONTENT.de.squeeze` holds a small CSS override
-that tightens spacing to keep it on one page; adjust it if German content grows.
+Each language has a `squeeze`: a small CSS override that tightens spacing to keep
+it on one page. German prose runs longer, so its override does more. The English
+page is nearly full, so adding a line there means adjusting `squeeze` or cutting text.
 
 ## Build
 

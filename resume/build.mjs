@@ -58,16 +58,19 @@ const SKILL_P=[
   'Kotlin, Java, TypeScript, JavaScript, Swift (native modules), Clean Architecture (MVVM)',
   'Retrofit, REST APIs, Socket.IO, SSE streaming, WebRTC, OAuth2/JWT, Firebase (Auth, Firestore, FCM, Crashlytics)',
   'Android SDK, React Native, Expo, Git, CI/CD, Unit Testing, Google Maps API, CameraX, OpenCV, Jetpack Compose, Coroutines, StateFlow, Room, Bluetooth Sockets, Raspberry Pi communication',
-  `Stripe, Paypal, ${a(U.konnectEn,'Konnect')}`];
+  `Stripe, PayPal, ${a(U.konnectEn,'Konnect')}`];
 
 const CONTENT={
   en:{
     lang:'en',docTitle:'Omar El Amri Resume',out:'EL_AMRI_OMAR_Resume.pdf',location:'Gummersbach, Germany',
+    // Slightly smaller gaps between headings and entries keep this language on one page.
+    squeeze:'h2{margin:6pt 0 3pt}.job+.job{margin-top:3pt}',
     L:{profile:'Profile',skills:'Skills',work:'Work experience',education:'Education',languages:'Languages'},
     profile:'Mobile engineer with 4+ years shipping production apps on Android (Kotlin, Jetpack Compose) and cross-platform (React Native, Expo, TypeScript), with native Swift and Kotlin modules. Currently lead developer of StayOrb’s AI property-management app for iOS and Android. Based in Gummersbach with an Opportunity Card (Chancenkarte); available immediately, on-site or remote across Germany.',
     skills:[{h:'Languages & Architecture',p:SKILL_P[0]},{h:'Networking, AI & APIs',p:SKILL_P[1]},{h:'Mobile Development',p:SKILL_P[2]},{h:'Payments & Subscriptions',p:SKILL_P[3]}],
     stayorb:{title:'AI Property-Management App',co:stayCo(`Google Play &amp; ${a(U.stayorbAppStore,'App Store')}`),when:'August 2026 – Present &nbsp;|&nbsp; Remote · Montreal, Canada',bullets:[
       'Lead developer of an AI-powered property-management app for iOS and Android, built with Expo and React Native.',
+      'Launched the app on the App Store and Google Play in under five months.',
       'Built a streaming AI assistant with voice input, WebRTC calls, and file and photo understanding, with answers that act through charts, deep links, and confirmation cards.',
       'Shipped 100+ offline-first screens in six languages including German, with native Swift and Kotlin modules for home-screen widgets and Live Activities, Face ID, and two-factor authentication, backed by 375 test files under CI.',
       '<b>Tech Stack:</b> Expo, React Native, TypeScript, React 19, TanStack Query, Zustand, Zod, Swift, Kotlin, WebRTC, SSE, Jest, Maestro, GitHub Actions']},
@@ -107,9 +110,10 @@ const CONTENT={
     squeeze:'body{font-size:9.6pt;line-height:10.4pt}h2{margin:5pt 0 2.5pt;font-size:12pt}.sk div+div{margin-top:4.5pt}.job+.job{margin-top:3pt}@page{margin-top:19pt;margin-bottom:15pt}',
     L:{profile:'Profil',skills:'Kenntnisse',work:'Berufserfahrung',education:'Ausbildung',languages:'Sprachen'},
     profile:'Mobile Engineer mit über 4 Jahren Erfahrung in der Entwicklung produktiver Apps für Android (Kotlin, Jetpack Compose) und plattformübergreifend (React Native, Expo, TypeScript), inklusive nativer Swift- und Kotlin-Module. Aktuell leitender Entwickler der KI-Property-Management-App von StayOrb für iOS und Android. Wohnhaft in Gummersbach mit Chancenkarte; ab sofort verfügbar, vor Ort oder remote deutschlandweit.',
-    skills:[{h:'Programmiersprachen & Architektur',p:SKILL_P[0]},{h:'Networking, KI & APIs',p:SKILL_P[1]},{h:'Mobile Entwicklung',p:SKILL_P[2]},{h:'Zahlungen & Abonnements',p:SKILL_P[3]}],
+    skills:[{h:'Programmiersprachen & Architektur',p:SKILL_P[0].replace('native modules','native Module')},{h:'Networking, KI & APIs',p:SKILL_P[1]},{h:'Mobile Entwicklung',p:SKILL_P[2].replace('Raspberry Pi communication','Raspberry-Pi-Kommunikation')},{h:'Zahlungen & Abonnements',p:SKILL_P[3]}],
     stayorb:{title:'KI-Property-Management-App',co:stayCo(`Google Play &amp; ${a(U.stayorbAppStore,'App Store')}`),when:'August 2026 – heute &nbsp;|&nbsp; Remote · Montreal, Kanada',bullets:[
       'Leitender Entwickler einer KI-gestützten Property-Management-App für iOS und Android, umgesetzt mit Expo und React Native.',
+      'App in weniger als fünf Monaten im App Store und bei Google Play veröffentlicht.',
       'Streaming-KI-Assistent mit Spracheingabe, WebRTC-Anrufen sowie Datei- und Fotoverständnis entwickelt, mit Antworten, die über Diagramme, Deeplinks und Bestätigungskarten handeln.',
       'Über 100 Offline-First-Screens in sechs Sprachen inkl. Deutsch ausgeliefert, mit nativen Swift- und Kotlin-Modulen für Homescreen-Widgets und Live Activities, Face ID und Zwei-Faktor-Authentifizierung, abgesichert durch 375 Testdateien in der CI.',
       '<b>Tech Stack:</b> Expo, React Native, TypeScript, React 19, TanStack Query, Zustand, Zod, Swift, Kotlin, WebRTC, SSE, Jest, Maestro, GitHub Actions']},
