@@ -43,15 +43,9 @@ export const SkillDialog: React.FC<SkillDialogProps> = ({ category, skill, onClo
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 py-4 my-4 border-y border-white/10 text-xs font-mono">
-          <div>
-            <span className="text-white/60 block mb-1">Proficiency Level</span>
-            <span className="text-white font-medium">{skill.level}</span>
-          </div>
-          <div>
-            <span className="text-white/60 block mb-1">Domain Focus</span>
-            <span className="text-white font-medium">{skill.experience}</span>
-          </div>
+        <div className="py-4 my-4 border-y border-white/10">
+          <span className="text-xs font-mono uppercase tracking-wider text-white/60 block mb-2">Used in</span>
+          <p className="text-sm text-white font-medium">{skill.usedIn.join(', ')}</p>
         </div>
 
         <div className="mb-6">

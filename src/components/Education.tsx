@@ -57,9 +57,10 @@ const ACADEMIC_DATA: EducationItem[] = [
 ];
 
 const LANGUAGES_DATA: LanguageItem[] = [
+  { language: 'Arabic', level: 'Native' },
   { language: 'French', level: 'C1 · Fluent' },
   { language: 'English', level: 'C1 · Professional' },
-  { language: 'German', level: 'A2 · Elementary' },
+  { language: 'German', level: 'A2 · B1 in progress' },
   { language: 'Spanish', level: 'A1 · Beginner' },
 ];
 
@@ -179,11 +180,11 @@ export const Education: React.FC = () => {
             <span>Languages</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
             {LANGUAGES_DATA.map((lang) => (
               <div
                 key={lang.language}
-                className="px-5 py-4 rounded-2xl card-pop transition-all flex items-center justify-between gap-3"
+                className="px-5 py-4 rounded-2xl card-pop transition-all flex items-center xl:flex-col xl:items-start justify-between gap-3 sm:last:col-span-2 xl:last:col-span-1"
               >
                 <span className="text-lg font-medium text-white">
                   {lang.language}

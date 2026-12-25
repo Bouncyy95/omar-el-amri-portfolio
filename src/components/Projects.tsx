@@ -41,14 +41,15 @@ const PROJECTS_DATA: Project[] = [
     "description": "AI-powered property-management app for iOS and Android that I lead for a Montreal-based startup.",
     "highlights": [
       "Streaming AI assistant with voice input, WebRTC calls, and file and photo understanding, with answers that act through charts and confirmation cards",
-      "100+ offline-first screens in six languages, with native Swift and Kotlin modules",
-      "Face ID and two-factor authentication, backed by 375 test files under CI"
+      "Cleaning jobs with before-and-after photos, dispatch planning, and a booking calendar in one app",
+      "Offline-first app with native Swift and Kotlin widgets, Live Activities in the Dynamic Island, and an Android Quick Settings tile",
+      "Launched on the App Store and Google Play in under five months, backed by 375 test files in CI and end-to-end tests"
     ],
     "image": stayorbImage,
     "imageAlt": "Two StayOrb screens on either side of the logo: a guest inbox with unread messages, and the AI assistant answering an occupancy question with a bar chart",
     "imageWidth": 2400,
     "imageHeight": 1029,
-    "metrics": "100+ screens · 375 test files",
+    "metrics": "100+ screens · 6 languages",
     "techStack": [
       "Expo",
       "React Native",
