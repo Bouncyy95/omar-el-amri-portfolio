@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
+import { CompactProjectCard } from './CompactProjectCard';
 import { ProjectImageLightbox } from './ProjectImageLightbox';
 import ecoshareImage from '../assets/images/ecoshare.webp';
 import itchekImage from '../assets/images/itchek.webp';
@@ -211,6 +212,9 @@ const PROJECTS_DATA: Project[] = [
   }
 ];
 
+/** The first projects get full-size cards; the older ones after them get compact cards. */
+const FEATURED_COUNT = 3;
+
 export const Projects: React.FC = () => {
   const [expandedProject, setExpandedProject] = useState<Project | null>(null);
 
@@ -233,12 +237,18 @@ export const Projects: React.FC = () => {
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:gap-16">
-        {PROJECTS_DATA.map((project) => (
+        {PROJECTS_DATA.slice(0, FEATURED_COUNT).map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
             onExpandImage={setExpandedProject}
           />
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-10 sm:mt-14 lg:mt-16">
+        {PROJECTS_DATA.slice(FEATURED_COUNT).map((project) => (
+          <CompactProjectCard key={project.id} project={project} onExpandImage={setExpandedProject} />
         ))}
       </div>
 
