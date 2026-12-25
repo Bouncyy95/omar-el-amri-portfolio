@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omar-el-amri-portfolio.vercel.app/sitemap.xml

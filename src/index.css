@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Self-hosted Inter (latin). The range stops at 400 so font-light keeps rendering as regular. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-variable.woff2') format('woff2');
+}
+
 :root {
   --font-heading: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;

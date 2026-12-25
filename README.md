@@ -2,7 +2,7 @@
 
 Personal portfolio for mobile developer Omar El Amri, built with React, TypeScript, Vite, and Tailwind CSS.
 
-Includes five professional projects, expandable project images, skills, education, contact links, and the original downloadable CV. Ecoshare opens its website in a new tab.
+Includes six professional projects, expandable project images, skills, education, contact links, and the original downloadable CV. Ecoshare opens its website in a new tab.
 
 ## Run locally
 
@@ -32,5 +32,6 @@ The production build is written to `dist/`.
 - Project images: `src/assets/images/`
 - Downloadable resume: `src/assets/EL_AMRI_OMAR_Resume.pdf`
 - Skills, education, and contact: `src/components/`
-
-The background video and web fonts load from external URLs.
+- Font: Inter, self-hosted from `src/assets/fonts/` (OFL license)
+- Icons, `robots.txt`, `sitemap.xml`, and the social preview image: `public/`
+- Security headers: `vercel.json`. The Content-Security-Policy only allows same-origin scripts, fonts, and requests, so extend it when adding an external service.
