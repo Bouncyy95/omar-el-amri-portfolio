@@ -6,6 +6,15 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          // Vercel names downloads after the file on disk, so the resume PDFs keep clean, unhashed names.
+          assetFileNames: (asset) =>
+            asset.names.some((name) => name.endsWith('.pdf')) ? 'assets/[name][extname]' : 'assets/[name]-[hash][extname]',
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
