@@ -16,8 +16,8 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-20 w-full px-5 sm:px-8 md:px-10 py-1.5 sm:py-2 flex justify-between items-center select-none border-b transition-colors duration-300 ${
-        scrolled ? 'bg-[#0b0d14]/95 backdrop-blur-md border-white/10' : 'bg-transparent border-transparent'
+      className={`fixed top-0 left-0 right-0 z-40 w-full px-5 sm:px-8 md:px-10 py-1.5 sm:py-2 flex justify-between items-center select-none border-b transition-colors duration-300 ${
+        scrolled ? 'bg-[#0b0d14] backdrop-blur-md border-white/10' : 'bg-transparent border-transparent'
       }`}
     >
       <a
