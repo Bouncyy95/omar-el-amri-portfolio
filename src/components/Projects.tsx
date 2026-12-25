@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ProjectCard } from './ProjectCard';
 import { ProjectImageLightbox } from './ProjectImageLightbox';
-import ecoshareImage from '../assets/images/ecoshare.jpg';
+import ecoshareImage from '../assets/images/ecoshare.webp';
 import itchekImage from '../assets/images/itchek.webp';
 import physiologicalSignalsImage from '../assets/images/physiological-signals.webp';
 import wegestuImage from '../assets/images/wegestu.webp';
@@ -65,6 +65,7 @@ const PROJECTS_DATA: Project[] = [
     "year": "Jan 2024 – Jul 2024",
     "description": "Ride-sharing platform for school transport optimization with real-time Google Maps route tracking, QR validation, and chat. Integrated subscription payments to support user retention and monetization. Available on Google Play.",
     "image": ecoshareImage,
+    "imageFit": "contain",
     "metrics": "Live route tracking",
     "techStack": [
       "Kotlin",
