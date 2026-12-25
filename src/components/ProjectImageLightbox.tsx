@@ -30,7 +30,7 @@ export function ProjectImageLightbox({ project, onClose }: {
       </button>
       <img
         src={project.image}
-        alt={project.title}
+        alt={project.imageAlt}
         className="max-h-full max-w-full object-contain"
       />
     </dialog>,

@@ -7,6 +7,7 @@ import physiologicalSignalsImage from '../assets/images/physiological-signals.we
 import wegestuImage from '../assets/images/wegestu.webp';
 import healthcareImage from '../assets/images/healthcare-app.webp';
 import stayorbImage from '../assets/images/stayorb.webp';
+import { STAYORB_LINKS } from '../data/portfolioData';
 
 export interface Project {
   id: string;
@@ -15,8 +16,11 @@ export interface Project {
   platform: string;
   year: string;
   description: string;
+  highlights: string[];
   image: string;
-  imageFit?: 'cover' | 'contain';
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   url?: string;
   playStoreUrl?: string;
   appStoreUrl?: string;
@@ -28,15 +32,22 @@ const PROJECTS_DATA: Project[] = [
   {
     "id": "stayorb",
     "url": "https://stayorb.com",
-    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.stayorb.app",
-    "appStoreUrl": "https://apps.apple.com/de/app/stayorb/id6850423276?l=en-GB",
+    "playStoreUrl": STAYORB_LINKS.googlePlay,
+    "appStoreUrl": STAYORB_LINKS.appStore,
     "title": "StayOrb",
     "category": "AI Assistant & Property Management",
     "platform": "React Native · iOS & Android",
     "year": "Aug 2026 – Present",
-    "description": "AI-powered property-management app built with Expo and React Native as lead developer for a Montreal-based startup. Centered on a streaming AI assistant with voice input and WebRTC calls, file and photo understanding, and answers that act through charts, deep links, and confirmation cards. Shipped 100+ offline-first screens in six languages with native Swift and Kotlin modules, Face ID and two-factor authentication, and 375 test files under CI. Available on Google Play and the App Store.",
+    "description": "AI-powered property-management app for iOS and Android that I lead for a Montreal-based startup.",
+    "highlights": [
+      "Streaming AI assistant with voice input, WebRTC calls, and file and photo understanding, with answers that act through charts and confirmation cards",
+      "100+ offline-first screens in six languages, with native Swift and Kotlin modules",
+      "Face ID and two-factor authentication, backed by 375 test files under CI"
+    ],
     "image": stayorbImage,
-    "imageFit": "contain",
+    "imageAlt": "Two StayOrb screens on either side of the logo: a guest inbox with unread messages, and the AI assistant answering an occupancy question with a bar chart",
+    "imageWidth": 2400,
+    "imageHeight": 1029,
     "metrics": "100+ screens · 375 test files",
     "techStack": [
       "Expo",
@@ -63,9 +74,16 @@ const PROJECTS_DATA: Project[] = [
     "category": "School Transport & Ride Sharing",
     "platform": "Android · iOS",
     "year": "Jan 2024 – Jul 2024",
-    "description": "Ride-sharing platform for school transport optimization with real-time Google Maps route tracking, QR validation, and chat. Integrated subscription payments to support user retention and monetization. Available on Google Play.",
+    "description": "Ride-sharing platform that optimizes school transport.",
+    "highlights": [
+      "Real-time route tracking on Google Maps",
+      "QR validation and in-app chat",
+      "Subscription payments to support retention and monetization"
+    ],
     "image": ecoshareImage,
-    "imageFit": "contain",
+    "imageAlt": "Three Ecoshare screens: the welcome screen, a ride-planning calendar, and a map with school and distance filters for finding a driver",
+    "imageWidth": 2404,
+    "imageHeight": 1400,
     "metrics": "Live route tracking",
     "techStack": [
       "Kotlin",
@@ -84,9 +102,16 @@ const PROJECTS_DATA: Project[] = [
     "category": "Health & Image Processing",
     "platform": "Android · Kotlin",
     "year": "Aug 2024 – Sep 2025",
-    "description": "Real-time rPPG mobile app estimating heart rate, SpO₂, and blood pressure from facial video. Implemented signal processing with CameraX, including FFT, filtering, and interpolation, with on-device processing and server-side aggregation. Added Bluetooth communication with Raspberry Pi devices for Wi-Fi setup, app updates, and receiving camera images.",
+    "description": "Real-time rPPG app that estimates heart rate, SpO₂, and blood pressure from facial video.",
+    "highlights": [
+      "Signal processing with CameraX, including FFT, filtering, and interpolation",
+      "On-device processing with server-side aggregation",
+      "Bluetooth link to Raspberry Pi devices for Wi-Fi setup, app updates, and camera images"
+    ],
     "image": physiologicalSignalsImage,
-    "imageFit": "contain",
+    "imageAlt": "Three Physiological Signals screens: live vital signs with waveform charts, camera settings around a face preview, and a recording session with signal quality readings",
+    "imageWidth": 1774,
+    "imageHeight": 887,
     "metrics": "Real-time rPPG",
     "techStack": [
       "Kotlin",
@@ -106,9 +131,16 @@ const PROJECTS_DATA: Project[] = [
     "category": "Recruitment & Professional Networking",
     "platform": "Android · Kotlin",
     "year": "Jul 2023 – Dec 2023",
-    "description": "LinkedIn-style recruitment app where users create profiles, search for jobs, and connect with employers. Implemented real-time chat, job filtering, and push notifications to improve engagement and retention.",
+    "description": "LinkedIn-style recruitment app where users create profiles, search for jobs, and connect with employers.",
+    "highlights": [
+      "Real-time chat",
+      "Job search with filters",
+      "Push notifications to improve engagement and retention"
+    ],
     "image": wegestuImage,
-    "imageFit": "contain",
+    "imageAlt": "Four Wegestu screens: a home feed of popular jobs, a list of archived jobs, application filters, and a monthly timesheet calendar",
+    "imageWidth": 1774,
+    "imageHeight": 887,
     "metrics": "Real-time chat",
     "techStack": [
       "Kotlin",
@@ -127,9 +159,16 @@ const PROJECTS_DATA: Project[] = [
     "category": "Professional Services Marketplace",
     "platform": "Android · iOS",
     "year": "Jan 2023 – Jul 2023",
-    "description": "Service marketplace connecting users with verified professionals across multiple fields. Integrated Stripe payments, real-time Socket.IO alerts, and Google Maps location services. Built a scalable backend communication layer and reduced app crashes by 20% through Firebase monitoring. Available on Google Play.",
+    "description": "Service marketplace connecting users with verified professionals across multiple fields.",
+    "highlights": [
+      "20% fewer app crashes through Firebase monitoring",
+      "Stripe payments and Google Maps location services",
+      "Real-time Socket.IO alerts on a scalable backend communication layer"
+    ],
     "image": itchekImage,
-    "imageFit": "contain",
+    "imageAlt": "Four ITCHEK screens: choosing a plumber on a map, accepting a job request, ordering and paying for a service, and a professional's weekly income chart",
+    "imageWidth": 2402,
+    "imageHeight": 1242,
     "metrics": "20% fewer crashes",
     "techStack": [
       "Kotlin",
@@ -146,9 +185,16 @@ const PROJECTS_DATA: Project[] = [
     "category": "Patient & Clinic Services",
     "platform": "Android · Kotlin",
     "year": "Apr 2022 – Dec 2022",
-    "description": "Patient–clinic app for browsing services, booking appointments, and managing digital health records. Implemented secure report and e-prescription exchange with role-based access and GDPR-compliant data handling. Added subscription plans and in-app notifications for patient follow-ups and reminders.",
+    "description": "Patient–clinic app for browsing services, booking appointments, and managing digital health records.",
+    "highlights": [
+      "Secure report and e-prescription exchange with role-based access",
+      "GDPR-compliant data handling",
+      "Subscription plans, plus notifications for patient follow-ups and reminders"
+    ],
     "image": healthcareImage,
-    "imageFit": "contain",
+    "imageAlt": "Three Healthcare App screens: a home dashboard with upcoming appointments, a doctor search with available dates, and a medical record with documents",
+    "imageWidth": 1536,
+    "imageHeight": 1024,
     "metrics": "Digital health records",
     "techStack": [
       "Kotlin",

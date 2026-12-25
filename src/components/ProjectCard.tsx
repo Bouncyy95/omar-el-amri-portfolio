@@ -42,7 +42,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
       {/* Card Content & Metadata (above the picture) */}
       <div className="p-6 sm:p-8 md:p-10 pb-5 sm:pb-6">
         <div className="text-xs text-white/60 leading-relaxed mb-2">
-          {project.category} · <span className="font-mono">{project.platform}</span>
+          {project.category} · <span className="font-mono">{project.platform} · {project.year}</span>
         </div>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-4">
@@ -54,7 +54,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
                 rel="noopener noreferrer"
                 className="outline-none hover:text-white/80 transition-colors focus-visible:underline focus-visible:underline-offset-4"
               >
-                {project.title} <span aria-hidden="true">↗</span>
+                {project.title}
               </a>
             ) : (
               project.title
@@ -66,6 +66,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
         <p className="text-white/70 text-sm sm:text-base leading-relaxed font-light max-w-3xl">
           {project.description}
         </p>
+        <ul className="mt-3 space-y-1.5 list-disc pl-5 marker:text-white/40 text-white/70 text-sm sm:text-base leading-relaxed font-light max-w-3xl">
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
 
         {(project.playStoreUrl || project.appStoreUrl) && (
           <div className="relative z-10 flex flex-wrap items-center gap-x-4 mt-4 text-sm">
@@ -77,7 +82,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
                 aria-label={`${project.title} on Google Play`}
                 className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
               >
-                Google Play ↗
+                Google Play
               </a>
             )}
             {project.appStoreUrl && (
@@ -88,7 +93,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
                 aria-label={`${project.title} on the App Store`}
                 className="inline-flex items-center min-h-11 md:min-h-8 text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-white"
               >
-                App Store ↗
+                App Store
               </a>
             )}
           </div>
@@ -101,15 +106,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-950 border-y border-white/10 select-none"
+        className="group/photo relative w-full overflow-hidden bg-neutral-950 border-y border-white/10 select-none"
       >
         {/* Parallax Container: Slightly scaled up (1.08x to 1.15x) to allow fluid translations without exposing clipping boundaries */}
         <div
-          className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+          className="pointer-events-none will-change-transform"
           style={{
             transform: isHovered
               ? `scale(1.12) translate3d(${offset.x}px, ${offset.y}px, 0)`
-              : project.imageFit === 'contain' ? 'none' : 'scale(1.04) translate3d(0px, 0px, 0)',
+              : 'none',
             transition: isHovered
               ? 'transform 0.15s cubic-bezier(0.2, 0, 0.2, 1)'
               : 'transform 0.65s cubic-bezier(0.25, 1, 0.5, 1)',
@@ -117,63 +122,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage
         >
           <img
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt}
+            width={project.imageWidth}
+            height={project.imageHeight}
             referrerPolicy="no-referrer"
             loading="lazy"
-            className={`w-full h-full object-center ${project.imageFit === 'contain' ? 'object-contain' : 'object-cover filter grayscale-[0.25] group-hover:grayscale-0 transition-[filter] duration-700'}`}
+            className="block w-full h-auto"
           />
         </div>
 
-        {/* Contrast Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" />
-
-        {/* Floating Quick Indicators */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-xs pointer-events-none z-10">
-          <span className="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-white/90 font-mono text-[11px]">
-            {project.year}
-          </span>
-          <span className="px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-white/90 text-[11px]">
-            {project.platform.split('·')[0].trim()}
-          </span>
-        </div>
-
-        {/* Website link preview */}
-        {project.url && <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/35 backdrop-blur-[1px] pointer-events-none z-10">
-          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs font-medium shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-            Visit {project.title} ↗
-          </span>
-        </div>}
-        {/* Click target over the whole photo. Duplicates the title link / expand button, so it's mouse and touch only. */}
-        {project.url ? (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="absolute inset-0 z-20"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => onExpandImage(project)}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="absolute inset-0 z-20 cursor-zoom-in"
-          />
-        )}
+        {/* The whole photo opens the larger view; the corner icon shows that it can */}
         <button
           type="button"
           onClick={() => onExpandImage(project)}
           aria-label={`Expand ${project.title} photo`}
-          className="absolute bottom-4 right-4 z-30 rounded-full bg-black/70 backdrop-blur-md border border-white/20 min-h-11 md:min-h-8 px-4 md:px-3 text-xs text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-zoom-in focus-visible:outline-2 focus-visible:outline-white"
+          title="Expand photo"
+          className="absolute inset-0 z-20 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
         >
-          Expand photo ↗
+          <span className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 flex items-center justify-center size-7 sm:size-8 rounded-full bg-black/60 border border-white/25 text-white group-hover/photo:bg-white group-hover/photo:text-black transition-colors">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M7.5 1.5h3v3M10.5 1.5 7 5M4.5 10.5h-3v-3M1.5 10.5 5 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </button>
       </div>
 
       {/* Tech stack */}
-      <div className="p-6 sm:p-8 md:p-10 pt-5 sm:pt-6 text-white/60 text-[11px] sm:text-xs leading-relaxed font-mono">
+      <div className="p-6 sm:p-8 md:p-10 pt-5 sm:pt-6 md:pt-6 text-white/60 text-[11px] sm:text-xs leading-relaxed font-mono">
         {project.techStack.join(' · ')}
       </div>
     </div>

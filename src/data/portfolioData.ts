@@ -1,3 +1,9 @@
+/** Used by the first screen and the StayOrb project card. */
+export const STAYORB_LINKS = {
+  appStore: 'https://apps.apple.com/de/app/stayorb/id6850423276?l=en-GB',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.stayorb.app',
+};
+
 export const DEVELOPER_PROFILE = {
   name: 'Omar El Amri',
   title: 'Mobile Engineer',
