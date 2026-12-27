@@ -1,6 +1,4 @@
 import React from 'react';
-import resumeUrl from '../assets/EL_AMRI_OMAR_Resume.pdf';
-import resumeDeUrl from '../assets/EL_AMRI_OMAR_Lebenslauf.pdf';
 import { DEVELOPER_PROFILE } from '../data/portfolioData';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
 import { ExploreIndicator } from './ExploreIndicator';
@@ -40,18 +38,9 @@ export const Hero: React.FC = () => {
             ))}
           </ul>
 
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap">
-            <a href="#projects" className="btn btn-primary">
-              Projects
-            </a>
+          <div className="mt-5 flex sm:mt-8">
             <a href={`mailto:${DEVELOPER_PROFILE.email}`} className="btn btn-outline sm:hidden">
               Email me
-            </a>
-            <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="btn btn-outline">
-              Resume (EN)
-            </a>
-            <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="btn btn-outline">
-              <span><span lang="de">Lebenslauf</span> (DE)</span>
             </a>
 
             {/* Only the short label changes, so the pill keeps its width when it reports the result */}
