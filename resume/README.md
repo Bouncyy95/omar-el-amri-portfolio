@@ -1,14 +1,14 @@
 # Resume source
 
 `build.mjs` regenerates both CV PDFs in `src/assets/` from the `CONTENT`
-objects inside the script (the files behind the website's download buttons):
+objects in `content.mjs` (the files behind the website's download buttons):
 
 - `EL_AMRI_OMAR_Resume.pdf` — English (`CONTENT.en`)
 - `EL_AMRI_OMAR_Lebenslauf.pdf` — German (`CONTENT.de`)
 
 ## Edit
 
-Open `build.mjs` and change the strings in `CONTENT.en` and `CONTENT.de` —
+Open `content.mjs` and change the strings in `CONTENT.en` and `CONTENT.de` —
 keep them in sync (same shape: profile, skills, jobs, education, languages).
 Shared tech/skill lists live once in `SKILL_P`; shared URLs in `U`. `photo.jpg`
 is the CV photo; replace it with another ~470×700 JPEG to swap the picture.
@@ -36,3 +36,9 @@ design).
 Fonts (Alegreya, OFL license) and Font Awesome icons (CC BY 4.0) are vendored
 in `fonts/` and `icons/` so the build is self-contained. After rebuilding,
 commit the changed PDFs; the site bundles them from `src/assets/`.
+
+## Tailored CVs
+
+The job assistant in `~/job-assistant` imports `content.mjs` to build a CV tailored
+to each job. After changing the CV here, run `node build.mjs` and `./n8n.sh import`
+there so tailored CVs use the new content.
