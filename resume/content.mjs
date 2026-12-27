@@ -38,7 +38,7 @@ h2{font-size:12.6pt;line-height:14pt;font-weight:700;border-bottom:1.3pt solid #
 ${C.squeeze||''}</style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:16pt;margin-bottom:2pt">
 <div style="flex:1;min-width:0">
-<h1 style="text-align:left">EL AMRI OMAR</h1><div class="t" style="text-align:left">${C.title}</div>
+<h1 style="text-align:left">OMAR EL AMRI</h1><div class="t" style="text-align:left">${C.title}</div>
 <div class="c" style="justify-content:flex-start;flex-wrap:wrap;gap:2.5pt 10pt;margin-top:4pt">${contact(C.location)}</div></div>
 <div style="width:72pt;height:88pt;overflow:hidden;border-radius:6pt;flex:none;box-shadow:0 0 0 .75pt rgba(0,0,0,.25)"><img src="${photo}" style="width:109pt;margin-top:-7pt;margin-left:-18pt;display:block" alt="Portrait of Omar El Amri"></div>
 </div>
@@ -92,7 +92,7 @@ export const CONTENT={
       {t:a(U.itchek,'ITCHEK')+' (live on Google Play)',bullets:[
         'Developed a service marketplace app connecting users with verified professionals across multiple fields.',
         `Integrated Stripe payments, real-time ${a(U.socket,'Socket.IO')} alerts, and Google Maps location services.`,
-        'Delivered a scalable backend communication layer and reduced app crashes by 20% through Firebase monitoring.',
+        'Delivered a scalable backend communication layer and reduced app crashes by 90% through Firebase monitoring.',
         '<b>Tech Stack:</b> Kotlin, MVVM, Google Maps API, Stripe, Socket.IO, Firebase.']},
       {t:'Healthcare App',bullets:[
         'Built a patient–clinic platform for browsing services, booking appointments, and managing digital health records.',
@@ -135,7 +135,7 @@ export const CONTENT={
       {t:a(U.itchek,'ITCHEK')+' (im Google Play Store verfügbar)',bullets:[
         'Service-Marktplatz entwickelt, der Nutzer mit verifizierten Fachkräften aus verschiedenen Bereichen verbindet.',
         `Stripe-Zahlungen, Echtzeit-${a(U.socket,'Socket.IO')}-Benachrichtigungen und Google-Maps-Standortdienste integriert.`,
-        'Skalierbare Backend-Kommunikationsschicht geliefert und App-Abstürze durch Firebase-Monitoring um 20 % reduziert.',
+        'Skalierbare Backend-Kommunikationsschicht geliefert und App-Abstürze durch Firebase-Monitoring um 90 % reduziert.',
         '<b>Tech Stack:</b> Kotlin, MVVM, Google Maps API, Stripe, Socket.IO, Firebase.']},
       {t:'Healthcare App',bullets:[
         'Patienten-Klinik-Plattform zum Durchsuchen von Leistungen, Buchen von Terminen und Verwalten digitaler Gesundheitsakten entwickelt.',
