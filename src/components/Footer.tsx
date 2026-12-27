@@ -5,9 +5,9 @@ import { DEVELOPER_PROFILE } from '../data/portfolioData';
 
 /** Kept outside <main> so screen readers list it as the page footer. */
 export const Footer: React.FC = () => (
-  <footer className="border-t border-white/10 px-5 py-12 text-xs text-white/60 sm:px-8 md:px-12">
-    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
-      <div className="flex items-center gap-3">
+  <footer className="border-t border-white/10 py-12 text-xs text-white/60">
+    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 sm:px-8 md:px-12 xl:flex-row">
+      <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
         <span className="text-base font-medium text-white">Omar El Amri</span>
         <span aria-hidden="true">·</span>
         <span>{DEVELOPER_PROFILE.title}</span>
@@ -22,7 +22,7 @@ export const Footer: React.FC = () => (
         <a href="#contact" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Contact</a>
       </nav>
 
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono">
+      <div className="flex shrink-0 flex-col items-center gap-1 font-mono xl:items-end">
         <span className="whitespace-nowrap">{DEVELOPER_PROFILE.email}</span>
         <span className="whitespace-nowrap">+49 1520 6952679 (phone or WhatsApp)</span>
       </div>

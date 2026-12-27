@@ -26,7 +26,10 @@ const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABA
 const SMALL_SCREENS = '(max-width: 1023px)';
 export const StayOrbShowcase: React.FC = () => (
   <figure className="hidden lg:flex flex-1 flex-col items-center [--h:max(20rem,min(58svh,39vw,700px,(100svh-20.5rem)*0.96))]">
-    <p className="mb-3 text-sm text-white/60">Current project</p>
+    <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 min-h-8 text-xs uppercase tracking-[0.18em] font-mono text-emerald-300 whitespace-nowrap">
+      <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+      Current project
+    </p>
     <div className="relative h-[calc(var(--h)*1.04)] w-[calc(var(--h)*0.9)]">
       <picture>
         <source media={SMALL_SCREENS} srcSet={BLANK_PIXEL} />

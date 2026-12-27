@@ -3,6 +3,7 @@ import resumeUrl from '../assets/EL_AMRI_OMAR_Resume.pdf';
 import resumeDeUrl from '../assets/EL_AMRI_OMAR_Lebenslauf.pdf';
 import { DEVELOPER_PROFILE } from '../data/portfolioData';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { ExploreIndicator } from './ExploreIndicator';
 import { StayOrbShowcase } from './StayOrbShowcase';
 
 export const Hero: React.FC = () => {
@@ -12,9 +13,9 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="about"
-      className="flex min-h-svh flex-col justify-end px-5 pt-24 pb-16 sm:px-8 md:justify-center md:px-12 md:pt-28 md:pb-20"
+      className="relative flex min-h-svh flex-col justify-end pt-20 pb-24 sm:pt-24 sm:pb-28 md:justify-center md:pt-28"
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-12">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-12">
         <div className="w-full min-w-0 max-w-3xl lg:w-auto">
           <p className="mb-4 text-sm text-white/60 sm:mb-5">{DEVELOPER_PROFILE.location}</p>
 
@@ -88,6 +89,8 @@ export const Hero: React.FC = () => {
 
         <StayOrbShowcase />
       </div>
+
+      <ExploreIndicator />
     </section>
   );
 };
