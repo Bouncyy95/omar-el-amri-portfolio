@@ -15,7 +15,8 @@ export const DEVELOPER_PROFILE = {
   hiringFacts: [
     '4+ years shipping production apps',
     'Available immediately, on-site or remote across Germany',
-    'Opportunity Card (Chancenkarte) holder',
+    'Opportunity Card (Chancenkarte) holder, already in Germany, no relocation needed',
+    'German A2, B1 course in progress · English and French C1',
   ],
-  bio: "Mobile developer building AI-powered, real-time apps for iOS and Android. Currently lead developer of StayOrb's React Native app, with a strong native Android background in Kotlin and Jetpack Compose across map-based and image-processing products. Focused on clean architecture, reliable releases, and great UX.",
+  bio: "Lead developer of StayOrb's React Native app for iOS and Android: an AI assistant for property managers, launched on both stores in under five months. Before that, three and a half years of Android work in Kotlin and Jetpack Compose at ITGate Group: maps, payments, camera-based vital signs, and a Bluetooth link to Raspberry Pi devices.",
 };

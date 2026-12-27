@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import resumeUrl from '../assets/EL_AMRI_OMAR_Resume.pdf';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -10,29 +11,28 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 w-full px-5 sm:px-8 md:px-10 py-1.5 sm:py-2 flex justify-between items-center select-none border-b transition-colors duration-300 ${
-        scrolled ? 'bg-[#0b0d14] backdrop-blur-md border-white/10' : 'bg-transparent border-transparent'
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
+        scrolled ? 'bg-ink/90 backdrop-blur border-white/10' : 'bg-transparent border-transparent'
       }`}
     >
-      <a
-        href="#about"
-        className="inline-flex items-center min-h-11 text-[17px] sm:text-[19px] text-white font-medium tracking-tight hover:opacity-70 transition-opacity"
-      >
-        Omar El Amri
-      </a>
-      <button
-        type="button"
-        onClick={handleContact}
-        className="inline-flex items-center min-h-11 text-[17px] sm:text-[19px] text-white underline underline-offset-2 hover:opacity-60 transition-opacity cursor-pointer bg-transparent border-0 p-0"
-      >
-        Get in touch
-      </button>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-1.5 sm:px-8 sm:py-2 md:px-12">
+        <a
+          href="#about"
+          className="inline-flex min-h-11 items-center text-[17px] font-medium tracking-tight text-white transition-opacity hover:opacity-70 sm:text-lg"
+        >
+          Omar El Amri
+        </a>
+        <nav aria-label="Primary" className="flex items-center gap-5 text-[15px] sm:gap-7 sm:text-base">
+          <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-white">
+            Resume
+          </a>
+          <a href="#contact" className="inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-white">
+            Contact
+          </a>
+        </nav>
+      </div>
     </header>
   );
 };

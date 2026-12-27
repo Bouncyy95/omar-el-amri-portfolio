@@ -5,28 +5,26 @@ import { DEVELOPER_PROFILE } from '../data/portfolioData';
 
 /** Kept outside <main> so screen readers list it as the page footer. */
 export const Footer: React.FC = () => (
-  <footer className="relative z-10 bg-[#0b0d14]/85 py-12 px-5 sm:px-8 md:px-12 text-white/60 text-xs">
-    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+  <footer className="border-t border-white/10 px-5 py-12 text-xs text-white/60 sm:px-8 md:px-12">
+    <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
       <div className="flex items-center gap-3">
-        <span className="text-base text-white font-medium">
-          Omar El Amri
-        </span>
-        <span className="text-white leading-none">·</span>
-        <span className="text-white/60 font-mono">{DEVELOPER_PROFILE.title}</span>
+        <span className="text-base font-medium text-white">Omar El Amri</span>
+        <span aria-hidden="true">·</span>
+        <span>{DEVELOPER_PROFILE.title}</span>
       </div>
 
-      <div className="flex flex-wrap justify-center items-center gap-x-6 text-white/70">
-        <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Download Resume</a>
-        <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Lebenslauf (DE)</a>
-        <a href="#projects" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Projects</a>
-        <a href="#skills" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Skills</a>
-        <a href="#education" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Education</a>
-        <a href="#contact" className="inline-flex items-center min-h-11 hover:text-white transition-colors">Contact</a>
-      </div>
+      <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 text-white/70">
+        <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Download resume</a>
+        <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="inline-flex min-h-11 items-center transition-colors hover:text-white"><span><span lang="de">Lebenslauf</span> (DE)</span></a>
+        <a href="#projects" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Projects</a>
+        <a href="#skills" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Skills</a>
+        <a href="#education" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Education</a>
+        <a href="#contact" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Contact</a>
+      </nav>
 
-      <div className="text-white/60 font-mono flex flex-wrap justify-center gap-x-4 gap-y-1">
-        <span className="whitespace-nowrap">omar_el_amri@icloud.com</span>
-        <span className="whitespace-nowrap">WhatsApp +49 1520 6952679</span>
+      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono">
+        <span className="whitespace-nowrap">{DEVELOPER_PROFILE.email}</span>
+        <span className="whitespace-nowrap">+49 1520 6952679 (phone or WhatsApp)</span>
       </div>
     </div>
   </footer>

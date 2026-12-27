@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Self-hosted Inter (latin). The range stops at 400 so font-light keeps rendering as regular. */
+/* Self-hosted Inter (latin). The range stops at 400 so no weight below regular is ever requested. */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -9,170 +9,48 @@
   src: url('./assets/fonts/inter-latin-variable.woff2') format('woff2');
 }
 
-:root {
-  --font-heading: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --bg-color: #0b0d14;
-  --text-color: #ffffff;
+@theme {
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* Page background and the slightly lighter surface used for cards */
+  --color-ink: #0b0d14;
+  --color-panel: #11141d;
 }
 
-/* ===== Aurora background =====
-   Each glow is a pair of overlapping blobs in two hues; crossfading their
-   opacity shifts the color in place. Only opacity and transform animate,
-   so the blurred layers are never re-rasterized per frame. */
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform, opacity;
-}
-
-/* Glow A: top-left, behind the hero text (indigo <-> magenta) */
-.aurora-a1,
-.aurora-a2 {
-  width: 60vw;
-  height: 60vw;
-  min-width: 520px;
-  min-height: 520px;
-  top: -22%;
-  left: -12%;
-}
-.aurora-a1 {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.32), transparent 65%);
-  animation: aurora-drift-a 22s ease-in-out infinite alternate, aurora-fade 14s ease-in-out infinite;
-}
-.aurora-a2 {
-  background: radial-gradient(circle, rgba(217, 70, 239, 0.24), transparent 65%);
-  animation: aurora-drift-a 22s ease-in-out infinite alternate, aurora-fade 14s ease-in-out -7s infinite;
-}
-
-/* Glow B: bottom-right (teal <-> sky blue) */
-.aurora-b1,
-.aurora-b2 {
-  width: 48vw;
-  height: 48vw;
-  min-width: 420px;
-  min-height: 420px;
-  bottom: -25%;
-  right: -10%;
-}
-.aurora-b1 {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 65%);
-  animation: aurora-drift-b 28s ease-in-out infinite alternate, aurora-fade 17s ease-in-out infinite;
-}
-.aurora-b2 {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 65%);
-  animation: aurora-drift-b 28s ease-in-out infinite alternate, aurora-fade 17s ease-in-out -8.5s infinite;
-}
-
-/* Glow C: center-right (violet <-> cyan) */
-.aurora-c1,
-.aurora-c2 {
-  width: 40vw;
-  height: 40vw;
-  min-width: 360px;
-  min-height: 360px;
-  top: 25%;
-  right: 18%;
-}
-.aurora-c1 {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 65%);
-  animation: aurora-drift-c 32s ease-in-out infinite alternate, aurora-fade 20s ease-in-out infinite;
-}
-.aurora-c2 {
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 65%);
-  animation: aurora-drift-c 32s ease-in-out infinite alternate, aurora-fade 20s ease-in-out -10s infinite;
-}
-
-@keyframes aurora-fade {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.1; }
-}
-
-@keyframes aurora-drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(10vw, 8vh, 0) scale(1.18); }
-}
-
-@keyframes aurora-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to   { transform: translate3d(-9vw, -10vh, 0) scale(0.92); }
-}
-
-@keyframes aurora-drift-c {
-  from { transform: translate3d(0, 0, 0) scale(0.95); }
-  to   { transform: translate3d(-8vw, 9vh, 0) scale(1.12); }
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob {
-    animation: none;
-  }
-  .aurora-a2,
-  .aurora-b2,
-  .aurora-c2 {
-    opacity: 0.35;
-  }
-}
-
-/* ===== Card gradient borders ===== */
-.card-pop {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(rgba(19, 22, 34, 0.75), rgba(19, 22, 34, 0.75)) padding-box,
-    linear-gradient(135deg, rgba(129, 140, 248, 0.5), rgba(167, 139, 250, 0.3) 45%, rgba(45, 212, 191, 0.45)) border-box;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-pop:hover {
-  background:
-    linear-gradient(rgba(23, 26, 40, 0.85), rgba(23, 26, 40, 0.85)) padding-box,
-    linear-gradient(135deg, rgba(129, 140, 248, 0.9), rgba(167, 139, 250, 0.6) 45%, rgba(94, 234, 212, 0.85)) border-box;
-  box-shadow: 0 0 24px rgba(99, 102, 241, 0.12);
-}
-
-/* ===== Scroll indicator chevrons ===== */
-.scroll-chevron {
-  animation: chevron-cascade 1.8s ease-in-out infinite;
-}
-
-.scroll-chevron-delayed {
-  animation-delay: 0.25s;
-}
-
-@keyframes chevron-cascade {
-  0% {
-    opacity: 0.2;
-    transform: translateY(-3px);
-  }
-  40% {
-    opacity: 1;
-    transform: translateY(2px);
-  }
-  80%,
-  100% {
-    opacity: 0.2;
-    transform: translateY(6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-chevron {
-    animation: none;
-    opacity: 0.8;
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  font-family: var(--font-body);
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  font-family: var(--font-sans);
+  background-color: var(--color-ink);
+  color: #fff;
 }
 
-.font-heading {
-  font-family: var(--font-heading);
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
-.font-body {
-  font-family: var(--font-body);
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/10 bg-panel;
+  }
+
+  /* Pill buttons: one primary (white) and one outline style for the whole site */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply border border-white bg-white text-black hover:bg-transparent hover:text-white;
+  }
+  .btn-outline {
+    @apply border border-white/50 text-white hover:border-white hover:bg-white hover:text-black;
+  }
 }

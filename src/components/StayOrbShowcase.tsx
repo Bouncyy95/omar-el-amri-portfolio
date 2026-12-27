@@ -18,32 +18,37 @@ const STORES = [
 
 /**
  * The current project: two overlapping phones with store buttons, shown beside the intro on large screens only.
- * Everything scales from --h, the front phone's height. Lazy loading keeps smaller
- * screens, where this is hidden, from downloading the pictures.
+ * Everything scales from --h, the front phone's height. Below lg the figure is hidden, so a
+ * <picture> swaps in a 1px placeholder there; on large screens the phones load eagerly, since
+ * the front one is the largest thing on the first screen.
  */
+const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const SMALL_SCREENS = '(max-width: 1023px)';
 export const StayOrbShowcase: React.FC = () => (
   <figure className="hidden lg:flex flex-1 flex-col items-center [--h:max(20rem,min(58svh,39vw,700px,(100svh-20.5rem)*0.96))]">
-    <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 min-h-8 text-xs uppercase tracking-[0.18em] font-mono text-emerald-300 whitespace-nowrap">
-      <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-      Current project
-    </p>
+    <p className="mb-3 text-sm text-white/60">Current project</p>
     <div className="relative h-[calc(var(--h)*1.04)] w-[calc(var(--h)*0.9)]">
-      <img
-        src={guestChatPhone}
-        width={680}
-        height={1436}
-        loading="lazy"
-        alt="StayOrb guest chat: the AI answers a guest and holds back a late checkout reply until the team approves it"
-        className="absolute right-[6%] top-[7%] h-[calc(var(--h)*0.88)] w-auto max-w-none rotate-[9deg] drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
-      />
-      <img
-        src={assistantPhone}
-        width={680}
-        height={1436}
-        loading="lazy"
-        alt="StayOrb AI assistant answering an occupancy question with a bar chart by property"
-        className="absolute left-[4%] top-[2%] h-[var(--h)] w-auto max-w-none -rotate-3 drop-shadow-[0_24px_50px_rgba(0,0,0,0.75)]"
-      />
+      <picture>
+        <source media={SMALL_SCREENS} srcSet={BLANK_PIXEL} />
+        <img
+          src={guestChatPhone}
+          width={680}
+          height={1436}
+          alt="StayOrb guest chat: the AI answers a guest and holds back a late checkout reply until the team approves it"
+          className="absolute right-[6%] top-[7%] h-[calc(var(--h)*0.88)] w-auto max-w-none rotate-[6deg] drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+        />
+      </picture>
+      <picture>
+        <source media={SMALL_SCREENS} srcSet={BLANK_PIXEL} />
+        <img
+          src={assistantPhone}
+          width={680}
+          height={1436}
+          fetchPriority="high"
+          alt="StayOrb AI assistant answering an occupancy question with a bar chart by property"
+          className="absolute left-[4%] top-[2%] h-[var(--h)] w-auto max-w-none -rotate-2 drop-shadow-[0_24px_50px_rgba(0,0,0,0.75)]"
+        />
+      </picture>
     </div>
     <figcaption className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
       <span className="text-sm text-white font-medium">StayOrb</span>
@@ -55,7 +60,7 @@ export const StayOrbShowcase: React.FC = () => (
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`StayOrb on ${label === 'App Store' ? 'the App Store' : label}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-3 min-h-8 text-xs text-white whitespace-nowrap hover:bg-white hover:text-black hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-3 min-h-8 text-xs text-white whitespace-nowrap hover:bg-white hover:text-black hover:border-white transition-colors"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={icon} />
