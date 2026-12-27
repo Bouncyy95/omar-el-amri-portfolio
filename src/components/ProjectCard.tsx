@@ -1,95 +1,82 @@
-import React from 'react';
-import type { Project } from './Projects';
+import React, { useState } from 'react';
+import type { Project } from '../data/projects';
+import { ScreenRow } from './ScreenRow';
+import { StoreLinks } from './StoreLinks';
 
 interface ProjectCardProps {
   project: Project;
-  onExpandImage: (project: Project) => void;
+  /** Puts the text beside the screens on large displays. The other cards sit two to a row. */
+  wide: boolean;
+  onOpenScreen: (index: number) => void;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onExpandImage }) => (
-  <article className="card flex flex-col overflow-hidden">
-    <div className="p-6 pb-5 sm:p-8 sm:pb-6 md:p-10 md:pb-6">
-      <p className="mb-2 text-xs leading-relaxed text-white/60">
-        {project.category} · <span className="font-mono">{project.platform} · {project.year}</span>
-      </p>
+/** One project in its app's own colours: what it is, its screens, and what I built. */
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, wide, onOpenScreen }) => {
+  const [showDetails, setShowDetails] = useState(false);
+  const { from, to, accent, stage } = project.colors;
+  const detailsId = `${project.id}-details`;
 
-      <h4 className="mb-4 text-2xl font-medium text-white sm:text-3xl">
-        {project.url ? (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white/80"
-          >
-            {project.title}
-          </a>
-        ) : (
-          project.title
-        )}
-      </h4>
+  return (
+    <article
+      id={project.id}
+      style={{ '--from': from, '--to': to, '--accent': accent } as React.CSSProperties}
+      className={`flex scroll-mt-20 flex-col transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-(--from) to-(--to) [--pad:1.5rem] sm:[--pad:2rem] lg:grid lg:[--pad:2.5rem] ${
+        wide
+          ? 'lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]'
+          : 'lg:row-span-3 lg:grid-cols-[minmax(0,1fr)] lg:grid-rows-subgrid lg:gap-y-0'
+      }`}
+    >
+      <div className="px-(--pad) pt-(--pad)">
+        <h4 className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">{project.title}</h4>
+        <p className="mt-1.5 text-base font-medium text-(--accent)">{project.category}</p>
+        <p className="mt-0.5 text-[15px] text-white/80">
+          {[project.platform, project.year].filter(Boolean).join(' · ')}
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-white/90">{project.description}</p>
+      </div>
 
-      <p className="max-w-3xl text-sm leading-relaxed text-white/70 sm:text-base">{project.description}</p>
-      <ul className="mt-3 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-white/70 marker:text-white/40 sm:text-base">
-        {project.highlights.map((highlight) => (
-          <li key={highlight}>{highlight}</li>
-        ))}
-      </ul>
+      <div
+        style={{ backgroundColor: stage }}
+        className={`${stage ? 'my-6' : ''} ${
+          wide
+            ? '[--row-pad:var(--pad)] [--screen-h:21rem] sm:[--screen-h:25rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center lg:[--row-pad:1rem] lg:[--screen-h:30rem]'
+            : '[--row-pad:var(--pad)] [--screen-h:20rem] sm:[--screen-h:24rem]'
+        }`}
+      >
+        <ScreenRow project={project} onOpen={onOpenScreen} />
+      </div>
 
-      {(project.playStoreUrl || project.appStoreUrl) && (
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 text-sm">
-          {project.playStoreUrl && (
-            <a
-              href={project.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} on Google Play`}
-              className="inline-flex min-h-11 items-center text-emerald-400 underline underline-offset-2 transition-colors hover:text-emerald-300 md:min-h-8"
+      <div className="flex flex-col px-(--pad) pb-(--pad)">
+        <div id={detailsId} className={wide || showDetails ? 'mb-5' : 'hidden lg:mb-5 lg:block'}>
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-white/85 marker:text-(--accent) lg:mt-4">
+            {project.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm leading-relaxed text-white/80">{project.techStack.join(', ')}</p>
+        </div>
+
+        <div className="mt-auto flex flex-wrap gap-2">
+          <StoreLinks
+            name={project.title}
+            appStoreUrl={project.appStoreUrl}
+            playStoreUrl={project.playStoreUrl}
+            websiteUrl={project.websiteUrl}
+          />
+          {!wide && (
+            <button
+              type="button"
+              onClick={() => setShowDetails(!showDetails)}
+              aria-expanded={showDetails}
+              aria-controls={detailsId}
+              aria-label={`${showDetails ? 'Hide' : 'Show'} details for ${project.title}`}
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/25 bg-white/10 px-4 text-sm font-medium text-white lg:hidden"
             >
-              Google Play
-            </a>
-          )}
-          {project.appStoreUrl && (
-            <a
-              href={project.appStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} on the App Store`}
-              className="inline-flex min-h-11 items-center text-emerald-400 underline underline-offset-2 transition-colors hover:text-emerald-300 md:min-h-8"
-            >
-              App Store
-            </a>
+              {showDetails ? 'Hide details' : 'Show details'}
+            </button>
           )}
         </div>
-      )}
-    </div>
-
-    {/* The whole screenshot opens the larger view; the corner icon shows that it can */}
-    <div className="group/photo relative w-full overflow-hidden border-y border-white/10 bg-neutral-950">
-      <img
-        src={project.image}
-        alt={project.imageAlt}
-        width={project.imageWidth}
-        height={project.imageHeight}
-        loading="lazy"
-        className="block h-auto w-full"
-      />
-      <button
-        type="button"
-        onClick={() => onExpandImage(project)}
-        aria-label={`Expand ${project.title} photo`}
-        title="Expand photo"
-        className="absolute inset-0 cursor-zoom-in focus-visible:-outline-offset-2"
-      >
-        <span className="absolute bottom-2 right-2 flex size-7 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white transition-colors group-hover/photo:bg-white group-hover/photo:text-black sm:bottom-3 sm:right-3 sm:size-8">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M7.5 1.5h3v3M10.5 1.5 7 5M4.5 10.5h-3v-3M1.5 10.5 5 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-      </button>
-    </div>
-
-    <p className="p-6 pt-5 font-mono text-[11px] leading-relaxed text-white/60 sm:p-8 sm:pt-6 sm:text-xs md:p-10 md:pt-6">
-      {project.techStack.join(' · ')}
-    </p>
-  </article>
-);
+      </div>
+    </article>
+  );
+};

@@ -13,57 +13,54 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative flex min-h-svh flex-col justify-end pt-20 pb-24 sm:pt-24 sm:pb-28 md:justify-center md:pt-28"
+      className="relative flex min-h-svh flex-col overflow-hidden pt-18 sm:pt-24 lg:justify-center lg:pb-24"
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-12 px-5 sm:px-8 md:px-12">
-        <div className="w-full min-w-0 max-w-3xl lg:w-auto">
-          <p className="mb-4 text-sm text-white/60 sm:mb-5">{DEVELOPER_PROFILE.location}</p>
+      <div className="mx-auto flex w-full max-w-7xl grow flex-col px-5 sm:px-8 md:px-12 lg:grow-0 lg:flex-row lg:items-center lg:gap-10">
+        <div className="relative z-10 w-full max-w-xl shrink-0 lg:w-[47%]">
+          <p className="mb-2 text-[15px] text-white/65 sm:mb-4 sm:text-base">{DEVELOPER_PROFILE.location}</p>
 
-          <h1
-            className="mb-3 font-medium tracking-[-0.02em] text-white sm:mb-4"
-            style={{ fontSize: 'clamp(2.5rem, 8vw, 5.5rem)', lineHeight: 1.04 }}
-          >
+          <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-white">
             {DEVELOPER_PROFILE.name}
           </h1>
+          <p className="mt-1.5 text-xl text-white/85 sm:mt-3 sm:text-2xl">{DEVELOPER_PROFILE.title}</p>
 
-          <p className="mb-5 text-lg leading-snug text-white/80 sm:mb-6 sm:text-xl md:text-2xl">
-            {DEVELOPER_PROFILE.title}
-          </p>
-
-          <p className="mb-5 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base md:text-[17px]">
+          <p className="mt-3 text-[15px] leading-normal text-white/75 sm:mt-6 sm:text-lg sm:leading-relaxed">
             {DEVELOPER_PROFILE.bio}
           </p>
 
           {/* What recruiters check first */}
-          <ul className="mb-7 space-y-1.5 text-sm leading-snug text-white/90 sm:mb-8 sm:text-[15px]">
+          <ul className="mt-3 space-y-1 text-sm leading-snug tracking-tight max-[379px]:text-[13px] text-white sm:mt-6 sm:space-y-2 sm:text-base sm:tracking-normal">
             {DEVELOPER_PROFILE.hiringFacts.map((fact) => (
-              <li key={fact} className="flex items-start gap-2.5">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="mt-[3px] shrink-0 text-emerald-400" aria-hidden="true">
-                  <path d="M2.5 7.5 5.5 10.5 11.5 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <li key={fact} className="flex items-start gap-2 sm:gap-2.5">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="mt-0.5 shrink-0 text-emerald-400 sm:mt-1" aria-hidden="true">
+                  <path d="M2.5 7.5 5.5 10.5 11.5 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {fact}
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-2">
-            <a href="#projects" className="btn btn-primary grow sm:grow-0">
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap">
+            <a href="#projects" className="btn btn-primary">
               Projects
             </a>
-            <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="btn btn-outline grow sm:grow-0">
+            <a href={`mailto:${DEVELOPER_PROFILE.email}`} className="btn btn-outline sm:hidden">
+              Email me
+            </a>
+            <a href={resumeUrl} download="EL_AMRI_OMAR_Resume.pdf" className="btn btn-outline">
               Resume (EN)
             </a>
-            <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="btn btn-outline grow sm:grow-0">
+            <a href={resumeDeUrl} download="EL_AMRI_OMAR_Lebenslauf.pdf" className="btn btn-outline">
               <span><span lang="de">Lebenslauf</span> (DE)</span>
             </a>
 
+            {/* Only the short label changes, so the pill keeps its width when it reports the result */}
             <button
               type="button"
               onClick={() => copy('email', DEVELOPER_PROFILE.email)}
               title="Copy email address"
-              className="btn btn-outline group grow px-4 sm:grow-0"
+              className="btn btn-outline group hidden sm:inline-flex"
             >
-              {/* Only the short label changes, so the pill never outgrows a small screen */}
               <span>
                 <span
                   role="status"
@@ -90,6 +87,8 @@ export const Hero: React.FC = () => {
         <StayOrbShowcase />
       </div>
 
+      {/* Below lg the phones run off the bottom of the screen, so they fade out behind the scroll cue */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-ink from-55% to-transparent sm:h-40 lg:hidden" aria-hidden="true" />
       <ExploreIndicator />
     </section>
   );

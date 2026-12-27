@@ -9,14 +9,16 @@ export const DEVELOPER_PROFILE = {
   title: 'Mobile Engineer',
   location: 'Gummersbach, Germany',
   email: 'omar_el_amri@icloud.com',
+  phone: '+49 1520 6952679',
+  whatsapp: 'https://wa.me/4915206952679',
   github: 'https://github.com/OmaarElAmri',
   linkedin: 'https://linkedin.com/in/omar-el-amri',
-  /** Shown on the first screen. Keep in step with the profile text in resume/build.mjs. */
+  /** Shown on the first screen. Keep in step with the profile text in resume/content.mjs. */
   hiringFacts: [
     '4+ years shipping production apps',
-    'Available immediately, on-site or remote across Germany',
-    'Opportunity Card (Chancenkarte) holder, already in Germany, no relocation needed',
-    'German A2, B1 course in progress · English and French C1',
+    'Available now, on-site or remote across Germany',
+    'Already in Germany (Chancenkarte), no relocation',
+    'German A2, in B1 course · English and French C1',
   ],
-  bio: "Lead developer of StayOrb's React Native app for iOS and Android: an AI assistant for property managers, launched on both stores in under five months. Before that, three and a half years of Android work in Kotlin and Jetpack Compose at ITGate Group: maps, payments, camera-based vital signs, and a Bluetooth link to Raspberry Pi devices.",
+  bio: 'I lead development of StayOrb, an AI property-management app for iOS and Android. Before that I worked on five client apps in Kotlin at ITGate Group.',
 };

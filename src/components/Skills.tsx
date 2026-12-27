@@ -1,156 +1,74 @@
 import React from 'react';
+import { PROJECTS } from '../data/projects';
+import { Reveal } from './Reveal';
 
-export interface SkillItem {
-  name: string;
-  summary: string;
-  /** Projects on this page that used the skill. */
+interface SkillGroup {
+  title: string;
+  skills: string[];
+  /** Ids of the projects on this page that used something from the group. */
   usedIn: string[];
 }
 
-interface SkillCategory {
-  id: string;
-  title: string;
-  skills: SkillItem[];
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
+/** Names match the skills and tech stacks in resume/content.mjs. */
+const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'mobile-dev',
-    title: 'Mobile Development',
-    skills: [
-      {
-        name: 'Android SDK & Jetpack Compose',
-        summary: 'Compose screens backed by ViewModels, StateFlow and Coroutines.',
-        usedIn: ['Ecoshare', 'Wegestu'],
-      },
-      {
-        name: 'CameraX & OpenCV',
-        summary: 'Heart rate, SpO₂ and blood pressure estimated from facial video.',
-        usedIn: ['Physiological Signals'],
-      },
-      {
-        name: 'Google Maps & location services',
-        summary: 'Live route tracking, geofencing, navigation, and marker clustering.',
-        usedIn: ['Ecoshare', 'ITCHEK'],
-      },
-      {
-        name: 'React Native & Expo',
-        summary: '100+ offline-first screens in six languages, with iPad layouts.',
-        usedIn: ['StayOrb'],
-      },
-      {
-        name: 'Native modules: Swift, Kotlin & Bluetooth',
-        summary: 'Widgets, Live Activities, and Bluetooth links to Raspberry Pi.',
-        usedIn: ['StayOrb', 'Physiological Signals'],
-      },
-    ],
+    title: 'Cross-platform',
+    skills: ['React Native', 'Expo', 'TypeScript', 'JavaScript', 'React 19', 'TanStack Query', 'Zustand', 'Zod'],
+    usedIn: ['stayorb'],
   },
   {
-    id: 'languages-arch',
-    title: 'Languages & Architecture',
-    skills: [
-      {
-        name: 'Kotlin & Java',
-        summary: 'Kotlin with Coroutines, Flow and sealed classes; Java as well.',
-        usedIn: ['All six apps (Kotlin)'],
-      },
-      {
-        name: 'Clean Architecture (MVVM)',
-        summary: 'Repositories, use cases, and separate domain and presentation layers.',
-        usedIn: ['Ecoshare', 'Physiological Signals', 'Wegestu', 'ITCHEK', 'Healthcare App'],
-      },
-      {
-        name: 'TypeScript & JavaScript',
-        summary: 'Strict TypeScript with React 19 and Zod validation.',
-        usedIn: ['StayOrb'],
-      },
-    ],
+    title: 'Native Android',
+    skills: ['Kotlin', 'Java', 'Jetpack Compose', 'Coroutines', 'StateFlow', 'Room', 'Clean Architecture with MVVM'],
+    usedIn: ['ecoshare', 'physiological-signals', 'wegestu', 'itchek', 'healthcare-app'],
   },
   {
-    id: 'networking-apis',
-    title: 'Networking, AI & APIs',
-    skills: [
-      {
-        name: 'AI assistant & voice',
-        summary: 'Streaming chat, Whisper voice input, and WebRTC calls (Vapi + Daily).',
-        usedIn: ['StayOrb'],
-      },
-      {
-        name: 'Socket.IO',
-        summary: 'In-app chat, dispatch alerts, and live GPS streaming.',
-        usedIn: ['Ecoshare', 'Physiological Signals', 'Wegestu', 'ITCHEK'],
-      },
-      {
-        name: 'Retrofit & REST APIs',
-        summary: 'Type-safe requests, OkHttp interceptors, and error handling.',
-        usedIn: ['Ecoshare', 'Physiological Signals', 'Wegestu', 'Healthcare App'],
-      },
-      {
-        name: 'Firebase (Auth, Firestore, FCM, Crashlytics)',
-        summary: 'Sign-in, real-time database, push notifications, and crash monitoring.',
-        usedIn: ['Ecoshare', 'Wegestu', 'ITCHEK', 'Healthcare App'],
-      },
-      {
-        name: 'Authentication & security',
-        summary: 'OAuth2/JWT, Face ID, two-factor sign-in, and role-based access.',
-        usedIn: ['StayOrb', 'Healthcare App'],
-      },
-    ],
+    title: 'AI, voice and real time',
+    skills: ['Streaming AI chat (SSE)', 'voice input', 'WebRTC calls', 'Socket.IO'],
+    usedIn: ['stayorb', 'ecoshare', 'physiological-signals', 'wegestu', 'itchek'],
   },
   {
-    id: 'payments-storage',
-    title: 'Payments, Storage & Testing',
-    skills: [
-      {
-        name: 'Payments (Stripe, PayPal, Konnect)',
-        summary: 'Card payments, subscriptions, and webhook verification.',
-        usedIn: ['ITCHEK (Stripe)', 'Ecoshare (Konnect)'],
-      },
-      {
-        name: 'Room & offline storage',
-        summary: 'Reactive queries, migrations, and offline sync.',
-        usedIn: ['Ecoshare', 'Physiological Signals', 'Wegestu', 'Healthcare App'],
-      },
-      {
-        name: 'Testing & CI/CD',
-        summary: 'Jest and React Native Testing Library, Maestro end-to-end flows, GitHub Actions.',
-        usedIn: ['StayOrb'],
-      },
-    ],
+    title: 'Camera, maps and devices',
+    skills: ['CameraX', 'OpenCV', 'Google Maps API', 'Bluetooth sockets', 'Raspberry Pi'],
+    usedIn: ['physiological-signals', 'ecoshare', 'itchek'],
+  },
+  {
+    title: 'APIs, sign-in and payments',
+    skills: ['REST', 'Retrofit', 'Firebase', 'OAuth2/JWT', 'Face ID', 'two-factor sign-in', 'Stripe', 'Konnect'],
+    usedIn: ['stayorb', 'ecoshare', 'wegestu', 'itchek', 'healthcare-app'],
+  },
+  {
+    title: 'Swift, testing and release',
+    skills: ['Swift widgets and Live Activities', 'unit tests with Jest', 'end-to-end tests with Maestro', 'GitHub Actions'],
+    usedIn: ['stayorb'],
   },
 ];
 
 export const Skills: React.FC = () => (
-  <section id="skills" className="mx-auto max-w-7xl border-b border-white/10 px-5 py-24 sm:px-8 sm:py-32 md:px-12">
-    <div className="mb-12 sm:mb-16">
-      <p className="mb-3 text-sm text-white/60">Skills</p>
-      <h2 className="max-w-2xl text-balance text-3xl font-medium tracking-tight sm:text-5xl">
-        What I work with, and where I've used it.
-      </h2>
-    </div>
+  <section id="skills" className="section">
+    <h2 className="section-title">What I work with, and where I've used it.</h2>
 
-    {/* Two columns, so categories with few skills don't leave empty space */}
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-16">
-      {[SKILL_CATEGORIES.slice(0, 2), SKILL_CATEGORIES.slice(2)].map((column) => (
-        <div key={column[0].id} className="flex flex-col gap-12">
-          {column.map((cat) => (
-            <div key={cat.id}>
-              <h3 className="mb-3 text-lg font-medium text-white sm:text-xl">{cat.title}</h3>
-              <ul className="border-t border-white/10">
-                {cat.skills.map((skill) => (
-                  <li key={skill.name} className="border-b border-white/10 py-3.5 sm:py-4">
-                    <p className="text-sm font-medium text-white sm:text-base">{skill.name}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-white/70">{skill.summary}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-white/60">
-                      Used in <span className="text-emerald-300/90">{skill.usedIn.join(', ')}</span>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
+    <Reveal>
+      <ul className="grid overflow-hidden rounded-3xl border border-white/10 bg-panel sm:grid-cols-2 lg:grid-cols-3">
+        {SKILL_GROUPS.map((group) => (
+          <li key={group.title} className="-mt-px -ml-px flex flex-col border-t border-l border-white/10 p-6 sm:p-8">
+            <h3 className="text-lg font-semibold text-white">{group.title}</h3>
+            <p className="mt-2 mb-4 text-base leading-relaxed text-white/80">{group.skills.join(', ')}</p>
+            <ul aria-label="Used in" className="mt-auto flex flex-wrap gap-x-4">
+              {PROJECTS.filter((project) => group.usedIn.includes(project.id)).map((project) => (
+                <li key={project.id}>
+                  <a
+                    href={`#${project.id}`}
+                    className="inline-flex min-h-8 items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+                  >
+                    <span className="size-2 rounded-full" style={{ backgroundColor: project.colors.accent }} aria-hidden="true" />
+                    {project.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   </section>
 );
